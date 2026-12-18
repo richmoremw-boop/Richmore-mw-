@@ -60,7 +60,7 @@
 <footer>Tidutsa Tonse · Learn together. Succeed together.</footer>
 <script>
 const content = {
- "Courses": "<h3>📖 Courses</h3><p class=\"muted\">Choose a subject to explore its topics.</p><div class=\"item\"><b>Animal Science</b><br><button class=\"action\" onclick=\"openCourse(\"Animal Science\")\">Open course</button></div><div class=\"item\"><b>Agriculture</b><br><button class=\"action\" onclick=\"openCourse(\"Agriculture\")\">Open course</button></div><div class=\"item\"><b>Biology</b><br><button class=\"action\" onclick=\"openCourse(\"Biology\")\">Open course</button></div><div class=\"item\"><b>Chemistry</b><br><button class=\"action\" onclick=\"openCourse(\"Chemistry\")\">Open course</button></div><div class=\"item\"><b>Mathematics and Statistics</b><br><button class=\"action\" onclick=\"openCourse(\"Mathematics and Statistics\")\">Open course</button></div><div class=\"item\"><b>Physics</b><br><button class=\"action\" onclick=\"openCourse(\"Physics\")\">Open course</button></div><div class=\"item\"><b>Economics and Business</b><br><button class=\"action\" onclick=\"openCourse(\"Economics and Business\")\">Open course</button></div><div class=\"item\"><b>Computer Science and ICT</b><br><button class=\"action\" onclick=\"openCourse(\"Computer Science and ICT\")\">Open course</button></div><div class=\"item\"><b>English and Communication</b><br><button class=\"action\" onclick=\"openCourse(\"English and Communication\")\">Open course</button></div><div class=\"item\"><b>Environmental Science</b><br><button class=\"action\" onclick=\"openCourse(\"Environmental Science\")\">Open course</button></div>",
+ "Courses": "<h3>📖 Courses</h3><p class=\"muted\">Choose a subject to explore its topics.</p><div class=\"item\"><b>Animal Science</b><br><button class=\"action\" onclick='openCourse(\"Animal Science\")'>Open course</button></div><div class=\"item\"><b>Agriculture</b><br><button class=\"action\" onclick='openCourse(\"Agriculture\")'>Open course</button></div><div class=\"item\"><b>Biology</b><br><button class=\"action\" onclick='openCourse(\"Biology\")'>Open course</button></div><div class=\"item\"><b>Chemistry</b><br><button class=\"action\" onclick='openCourse(\"Chemistry\")'>Open course</button></div><div class=\"item\"><b>Mathematics and Statistics</b><br><button class=\"action\" onclick='openCourse(\"Mathematics and Statistics\")'>Open course</button></div><div class=\"item\"><b>Physics</b><br><button class=\"action\" onclick='openCourse(\"Physics\")'>Open course</button></div><div class=\"item\"><b>Economics and Business</b><br><button class=\"action\" onclick='openCourse(\"Economics and Business\")'>Open course</button></div><div class=\"item\"><b>Computer Science and ICT</b><br><button class=\"action\" onclick='openCourse(\"Computer Science and ICT\")'>Open course</button></div><div class=\"item\"><b>English and Communication</b><br><button class=\"action\" onclick='openCourse(\"English and Communication\")'>Open course</button></div><div class=\"item\"><b>Environmental Science</b><br><button class=\"action\" onclick='openCourse(\"Environmental Science\")'>Open course</button></div>",
  "Quizzes": `<h3>📋 Practice Quiz</h3><p class="muted">Try this sample question. Your answer is marked immediately.</p><div class="item"><b>Animal nutrition: Which nutrient is the main source of energy in most animal diets?</b><div id="answers"><button class="answer" onclick="mark(this,false)">Minerals</button><button class="answer" onclick="mark(this,true)">Carbohydrates</button><button class="answer" onclick="mark(this,false)">Vitamins</button><button class="answer" onclick="mark(this,false)">Water</button></div><p id="feedback" class="muted"></p></div>`,
  "AI Tutor": `<h3>🧠 AI Tutor</h3><p class="muted">Ask an academic question. This first version gives you a local demo response. We will connect a secure AI service in a later stage; never put a private API key inside the app.</p><input id="aiQuestion" class="field" placeholder="Type your academic question"><button class="action" onclick="demoAsk()">Ask question</button><div id="aiReply" class="item" hidden></div>`,
  "Tutors": `<h3>👥 Tutors</h3><p class="muted">Find peer tutors and academic support.</p><div class="item"><b>Become a tutor</b><p class="muted">Tutor profiles, subjects, contact details and session schedules will be managed here.</p><button class="action" onclick="alert('Tutor applications will be enabled when student accounts are added.')">Tutor application</button></div>`,
@@ -71,7 +71,40 @@ const content = {
  "Opportunities": `<h3>💼 Opportunities</h3><p class="muted">Scholarships, internships, attachments, jobs and competitions.</p><div class="item">Opportunity listings will be added by the administration. Always verify deadlines and application details with the organisation offering the opportunity.</div>`
 };
 const panel=document.getElementById('panel'), panelContent=document.getElementById('panelContent');
-function openCourse(name){const t={"Animal Science":["Animal Nutrition","Animal Breeding","Animal Health","Animal Production","Livestock Management"],"Agriculture":["Crop Production","Soil Science","Farm Management","Horticulture","Agricultural Extension"],"Biology":["Cell Biology","Genetics","Microbiology","Ecology","Physiology"],"Chemistry":["General Chemistry","Organic Chemistry","Analytical Chemistry","Chemical Calculations","Biochemistry"],"Mathematics and Statistics":["Algebra","Calculus","Probability","Statistics","Data Analysis"],"Physics":["Mechanics","Electricity","Waves","Thermodynamics","Practical Physics"],"Economics and Business":["Microeconomics","Macroeconomics","Accounting","Entrepreneurship","Management"],"Computer Science and ICT":["Computer Fundamentals","Programming","Databases","Networking","Digital Skills"],"English and Communication":["Grammar","Academic Writing","Report Writing","Public Speaking","Presentation Skills"],"Environmental Science":["Climate Change","Conservation","Natural Resources","Pollution","Sustainable Development"]};const x=t[name];if(!x)return;panelContent.innerHTML="<button class=\"back\" onclick=\"openPage(&quot;Courses&quot;)\">← All courses</button><h3>📖 "+name+"</h3>"+x.map(v=>"<div class=\"item\"><b>"+v+"</b><p class=\"muted\">Learning materials will be added here.</p></div>").join("");}
+function openCourse(name){
+const t={
+"Animal Science":["Animal Nutrition","Animal Breeding","Animal Health","Animal Production","Livestock Management"],
+"Agriculture":["Crop Production","Soil Science","Farm Management","Horticulture","Agricultural Extension"],
+"Biology":["Cell Biology","Genetics","Microbiology","Ecology","Physiology"],
+"Chemistry":["General Chemistry","Organic Chemistry","Analytical Chemistry","Chemical Calculations","Biochemistry"],
+"Mathematics and Statistics":["Algebra","Calculus","Probability","Statistics","Data Analysis"],
+"Physics":["Mechanics","Electricity","Waves","Thermodynamics","Practical Physics"],
+"Economics and Business":["Microeconomics","Macroeconomics","Accounting","Entrepreneurship","Management"],
+"Computer Science and ICT":["Computer Fundamentals","Programming","Databases","Networking","Digital Skills"],
+"English and Communication":["Grammar","Academic Writing","Report Writing","Public Speaking","Presentation Skills"],
+"Environmental Science":["Climate Change","Conservation","Natural Resources","Pollution","Sustainable Development"]
+};
+const topics=t[name];
+if(!topics)return;
+panelContent.innerHTML='<button class="back" onclick="openPage(&quot;Courses&quot;)">← All courses</button><h3>📖 '+escapeHtml(name)+'</h3>'+topics.map(v=>'<div class="item"><b>'+escapeHtml(v)+'</b><br><button class="action" onclick="openTopic('+JSON.stringify(v)+','+JSON.stringify(name)+')">Study topic →</button></div>').join('');
+panel.classList.add('show');
+panel.scrollIntoView({behavior:'smooth'});
+}
+
+function openTopic(topic,course){
+const key='tt_notes_'+course+'_'+topic;
+const saved=localStorage.getItem(key)||'';
+panelContent.innerHTML='<button class="back" onclick="openCourse('+JSON.stringify(course)+')">← Back to topics</button><h3>📚 '+escapeHtml(topic)+'</h3><p class="muted">'+escapeHtml(course)+'</p><div class="item"><h3>Study notes</h3><textarea id="topicNotes" class="field" rows="7" placeholder="Write your revision notes">'+escapeHtml(saved)+'</textarea><button class="action" onclick="saveTopicNote('+JSON.stringify(topic)+','+JSON.stringify(course)+')">Save notes</button><p id="noteStatus"></p></div><div class="item"><h3>Revision</h3><p>Review your notes and practise questions on this topic.</p></div>';
+panel.classList.add('show');
+panel.scrollIntoView({behavior:'smooth'});
+}
+
+function saveTopicNote(topic,course){
+const value=document.getElementById('topicNotes').value;
+localStorage.setItem('tt_notes_'+course+'_'+topic,value);
+document.getElementById('noteStatus').textContent='Notes saved successfully!';
+}
+
 function openPage(name){panelContent.innerHTML=content[name]||'<h3>Not found</h3>';panel.classList.add('show');panel.scrollIntoView({behavior:'smooth'});if(name==='Timetable')renderEvents();}
 document.querySelectorAll('.tile').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.page)));
 document.getElementById('back').addEventListener('click',()=>panel.classList.remove('show'));
