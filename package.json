@@ -1,0 +1,17 @@
+{
+  "name": "tidutsa-tonse",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tidutsa Tonse student learning app",
+  "scripts": {
+    "android:add": "cap add android",
+    "android:sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
+  }
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#073d32">
+  <meta name="description" content="Tidutsa Tonse - Learn together. Succeed together.">
+  <title>Tidutsa Tonse</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <style>
+    :root{--green:#073d32;--green2:#0b5948;--bg:#080b0a;--tile:#222524;--muted:#aebbb6;--white:#fff}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--white);font-family:Arial, sans-serif}
+    button,input{font:inherit} .hero{background:var(--green);padding:30px 20px 24px;border-radius:0 0 22px 22px}
+    .brand{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand h1{font-size:clamp(27px,7vw,42px);font-weight:500;letter-spacing:1px;margin:0}
+    .tag{color:#d4e4dd;margin:8px 0 22px;font-size:17px}.welcome{background:#fff;color:#17201c;border-radius:22px;padding:22px 18px}
+    .welcome small{color:#60716a;font-size:16px}.welcome h2{font-size:25px;line-height:1.3;margin:14px 0}
+    .search{width:100%;padding:16px;border:0;border-radius:14px;background:#eef1ef;color:#17201c;outline:none}
+    main{padding:22px 18px 40px;max-width:760px;margin:auto} main h2{font-size:25px;margin:8px 0 20px}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .tile{min-height:116px;border:0;border-radius:20px;background:var(--tile);color:white;padding:15px 7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-weight:600;font-size:16px;cursor:pointer}
+    .tile:active{background:var(--green2);transform:scale(.98)} .ico{font-size:28px}
+    .panel{display:none;background:#151a18;border:1px solid #29332f;border-radius:18px;padding:18px;margin-top:22px}
+    .panel.show{display:block}.panel h3{margin:0 0 14px;font-size:22px}.back{background:#31423b;color:white;border:0;padding:10px 14px;border-radius:10px;margin-bottom:14px}
+    .item{background:#222a26;border-radius:12px;padding:13px;margin:10px 0;color:#f3f7f4}
+    .action{background:#0b7159;color:white;border:0;border-radius:10px;padding:11px 14px;margin:6px 4px 6px 0;cursor:pointer}
+    .muted{color:var(--muted);line-height:1.5}.field{width:100%;padding:12px;border-radius:10px;border:1px solid #52615a;background:#101613;color:white;margin:7px 0}
+    .answer{display:block;width:100%;text-align:left;background:#26332d;color:white;border:1px solid #43564b;padding:12px;border-radius:10px;margin:8px 0}
+    footer{text-align:center;color:#899890;font-size:12px;padding:18px}
+    @media(max-width:360px){.grid{gap:8px}.tile{font-size:14px;min-height:105px}.ico{font-size:24px}}
+  </style>
+</head>
+<body>
+<header class="hero">
+  <div class="brand"><h1>TIDUTSA TONSE</h1><span style="font-size:38px">🎓</span></div>
+  <p class="tag">Learn together. Succeed together.</p>
+  <div class="welcome">
+    <small id="welcomeText">WELCOME, STUDENT!</small>
+    <h2>What would you like to learn today?</h2>
+    <input class="search" id="search" placeholder="Search courses, notes, questions..." aria-label="Search learning content">
+  </div>
+</header>
+<main>
+  <h2>Explore Tidutsa Tonse</h2>
+  <div class="grid" id="menu">
+    <button class="tile" data-page="Courses"><span class="ico">📖</span>Courses</button>
+    <button class="tile" data-page="Quizzes"><span class="ico">📋</span>Quizzes</button>
+    <button class="tile" data-page="AI Tutor"><span class="ico">🧠</span>AI Tutor</button>
+    <button class="tile" data-page="Tutors"><span class="ico">👥</span>Tutors</button>
+    <button class="tile" data-page="Past Papers"><span class="ico">📄</span>Past Papers</button>
+    <button class="tile" data-page="Timetable"><span class="ico">🗓️</span>Timetable</button>
+    <button class="tile" data-page="Awards"><span class="ico">🏆</span>Awards</button>
+    <button class="tile" data-page="Updates"><span class="ico">📢</span>Updates</button>
+    <button class="tile" data-page="Opportunities"><span class="ico">💼</span>Opportunities</button>
+  </div>
+  <section class="panel" id="panel" aria-live="polite">
+    <button class="back" id="back">← Dashboard</button>
+    <div id="panelContent"></div>
+  </section>
+</main>
+<footer>Tidutsa Tonse · Learn together. Succeed together.</footer>
+<script>
+const content = {
+ "Courses": `<h3>📖 Courses</h3><p class="muted">Choose a subject to start learning. Course materials can be added by authorised tutors.</p><div class="item"><b>Animal Science</b><p class="muted">Animal nutrition · Animal breeding · Animal health · Animal production</p></div><div class="item"><b>General University Skills</b><p class="muted">Academic writing · Mathematics · Study skills</p></div><button class="action" onclick="alert('Course library is ready for course uploads in the next development stage.')">Browse course library</button>`,
+ "Quizzes": `<h3>📋 Practice Quiz</h3><p class="muted">Try this sample question. Your answer is marked immediately.</p><div class="item"><b>Animal nutrition: Which nutrient is the main source of energy in most animal diets?</b><div id="answers"><button class="answer" onclick="mark(this,false)">Minerals</button><button class="answer" onclick="mark(this,true)">Carbohydrates</button><button class="answer" onclick="mark(this,false)">Vitamins</button><button class="answer" onclick="mark(this,false)">Water</button></div><p id="feedback" class="muted"></p></div>`,
+ "AI Tutor": `<h3>🧠 AI Tutor</h3><p class="muted">Ask an academic question. This first version gives you a local demo response. We will connect a secure AI service in a later stage; never put a private API key inside the app.</p><input id="aiQuestion" class="field" placeholder="Type your academic question"><button class="action" onclick="demoAsk()">Ask question</button><div id="aiReply" class="item" hidden></div>`,
+ "Tutors": `<h3>👥 Tutors</h3><p class="muted">Find peer tutors and academic support.</p><div class="item"><b>Become a tutor</b><p class="muted">Tutor profiles, subjects, contact details and session schedules will be managed here.</p><button class="action" onclick="alert('Tutor applications will be enabled when student accounts are added.')">Tutor application</button></div>`,
+ "Past Papers": `<h3>📄 Past Papers</h3><p class="muted">Past examination papers and marking guides will appear here.</p><div class="item">No papers uploaded yet. Tutors or administrators will be able to upload PDF papers in a later stage.</div>`,
+ "Timetable": `<h3>🗓️ My Timetable</h3><p class="muted">Add a personal study or lecture reminder. This demo saves entries on this phone.</p><input id="eventName" class="field" placeholder="Lecture or study activity"><input id="eventDate" class="field" type="datetime-local"><button class="action" onclick="addEvent()">Save to my timetable</button><div id="events"></div>`,
+ "Awards": `<h3>🏆 Awards</h3><p class="muted">Celebrate academic excellence, active tutors and student leadership.</p><div class="item"><b>Student Excellence</b><p class="muted">Recognising outstanding academic performance and improvement.</p></div><div class="item"><b>Outstanding Peer Tutor</b><p class="muted">Recognising commitment to helping fellow students succeed.</p></div>`,
+ "Updates": `<h3>📢 Updates</h3><p class="muted">Official announcements from Tidutsa Tonse will be published here.</p><div class="item">Welcome to Tidutsa Tonse! More learning resources and campus updates are coming.</div>`,
+ "Opportunities": `<h3>💼 Opportunities</h3><p class="muted">Scholarships, internships, attachments, jobs and competitions.</p><div class="item">Opportunity listings will be added by the administration. Always verify deadlines and application details with the organisation offering the opportunity.</div>`
+};
+const panel=document.getElementById('panel'), panelContent=document.getElementById('panelContent');
+function openPage(name){panelContent.innerHTML=content[name]||'<h3>Not found</h3>';panel.classList.add('show');panel.scrollIntoView({behavior:'smooth'});if(name==='Timetable')renderEvents();}
+document.querySelectorAll('.tile').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.page)));
+document.getElementById('back').addEventListener('click',()=>panel.classList.remove('show'));
+function mark(btn,correct){document.querySelectorAll('.answer').forEach(b=>b.disabled=true);document.getElementById('feedback').textContent=correct?'Correct! Well done.':'Not quite. The correct answer is Carbohydrates.';}
+function demoAsk(){const q=document.getElementById('aiQuestion').value.trim();const r=document.getElementById('aiReply');if(!q){alert('Please type a question first.');return;}r.hidden=false;r.textContent='Your question: '+q+' — The AI Tutor connection will be added in a later stage. For now, use the Courses and Quizzes sections to practise.';}
+function getEvents(){try{return JSON.parse(localStorage.getItem('tt_events')||'[]')}catch(e){return []}}
+function addEvent(){const name=document.getElementById('eventName').value.trim(),date=document.getElementById('eventDate').value;if(!name||!date){alert('Enter an activity and date/time.');return;}const list=getEvents();list.push({name,date});localStorage.setItem('tt_events',JSON.stringify(list));document.getElementById('eventName').value='';renderEvents();}
+function renderEvents(){const el=document.getElementById('events');if(!el)return;const list=getEvents();el.innerHTML=list.length?list.map(x=>`<div class="item">${escapeHtml(x.name)}<br><span class="muted">${new Date(x.date).toLocaleString()}</span></div>`).join(''):'<p class="muted">No timetable entries yet.</p>';}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('.tile').forEach(b=>b.style.display=b.dataset.page.toLowerCase().includes(q)||!q?'flex':'none');});
+</script>
+</body>
+</html>

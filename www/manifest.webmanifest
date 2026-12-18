@@ -1,0 +1,8 @@
+{
+  "name": "Tidutsa Tonse",
+  "short_name": "Tidutsa",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080b0a",
+  "theme_color": "#073d32"
+}
