@@ -149,25 +149,68 @@ async function registerUser(){
  if(error){msg.textContent=error.message;return;}
  msg.textContent=role==="tutor"?"Tutor application submitted. Approval is required.":"Registration successful. Check your email if confirmation is required.";
 }
+
+function renderAccountDashboard(user,profile){
+ const name=escapeHtml(String(profile.full_name||"Student"));
+ const email=escapeHtml(String(user.email||""));
+ const role=escapeHtml(String(profile.role||"student"));
+ const status=escapeHtml(String(profile.approval_status||"pending"));
+
+ panelContent.innerHTML=`
+ <h3>👤 My Account</h3>
+ <div class="item">
+ <h4>Welcome, ${name}!</h4>
+ <p><b>Email:</b> ${email}</p>
+ <p><b>Role:</b> ${role}</p>
+ <p><b>Account status:</b> ${status}</p>
+ <p class="muted">You are signed in to Tidutsa Tonse.</p>
+ <button class="action" onclick="logoutUser()">Logout</button>
+ </div>`;
+ panel.classList.add('show');
+ panel.scrollIntoView({behavior:'smooth'});
+}
+
 async function loginUser(){
  const email=document.getElementById("loginEmail").value.trim();
  const password=document.getElementById("loginPassword").value;
  const msg=document.getElementById("authMessage");
+
+ if(!email||!password){
+  msg.textContent="Enter your email address and password.";
+  return;
+ }
+
  msg.textContent="Signing in...";
  const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+
  if(error){msg.textContent=error.message;return;}
- const {data:profile,error:profileError}=await supabaseClient.from("profiles").select("full_name,role,approval_status").eq("id",data.user.id).single();
- if(profileError){msg.textContent="Login succeeded, but profile could not be loaded: "+profileError.message;return;}
+
+ const {data:profile,error:profileError}=await supabaseClient
+  .from("profiles")
+  .select("full_name,role,approval_status")
+  .eq("id",data.user.id)
+  .single();
+
+ if(profileError){
+  msg.textContent="Login succeeded, but profile could not be loaded: "+profileError.message;
+  return;
+ }
+
  if(profile.role==="tutor"&&profile.approval_status!=="approved"){
   await supabaseClient.auth.signOut();
   msg.textContent="Your tutor account is awaiting administrator approval.";
   return;
  }
- msg.textContent="Welcome, "+profile.full_name+"! Role: "+profile.role;
+
+ renderAccountDashboard(data.user,profile);
 }
+
 async function logoutUser(){
  const {error}=await supabaseClient.auth.signOut();
- document.getElementById("authMessage").textContent=error?error.message:"You have logged out.";
+ if(error){alert(error.message);return;}
+ openPage("Account");
+ const msg=document.getElementById("authMessage");
+ if(msg) msg.textContent="You have logged out successfully.";
 }
 </script>
 </body>
