@@ -28,6 +28,8 @@
     footer{text-align:center;color:#899890;font-size:12px;padding:18px}
     @media(max-width:360px){.grid{gap:8px}.tile{font-size:14px;min-height:105px}.ico{font-size:24px}}
   </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
 </head>
 <body>
 <header class="hero">
@@ -46,6 +48,7 @@
     <button class="tile" data-page="Quizzes"><span class="ico">📋</span>Quizzes</button>
     <button class="tile" data-page="AI Tutor"><span class="ico">🧠</span>AI Tutor</button>
     <button class="tile" data-page="Tutors"><span class="ico">👥</span>Tutors</button>
+    <button class="tile" data-page="Account"><span class="ico">🔐</span>Account</button>
     <button class="tile" data-page="Past Papers"><span class="ico">📄</span>Past Papers</button>
     <button class="tile" data-page="Timetable"><span class="ico">🗓️</span>Timetable</button>
     <button class="tile" data-page="Awards"><span class="ico">🏆</span>Awards</button>
@@ -59,7 +62,22 @@
 </main>
 <footer>Tidutsa Tonse · Learn together. Succeed together.</footer>
 <script>
+const supabaseClient = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_KEY);
 const content = {
+ "Account": `<h3>🔐 Tidutsa Tonse Account</h3>
+ <div class="item"><h4>Create an account</h4>
+ <input id="regName" class="field" placeholder="Full name">
+ <input id="regEmail" class="field" type="email" placeholder="Email address">
+ <input id="regPassword" class="field" type="password" placeholder="Password">
+ <select id="regRole" class="field"><option value="student">Student</option><option value="tutor">Tutor</option></select>
+ <button class="action" onclick="registerUser()">Register</button></div>
+ <div class="item"><h4>Login</h4>
+ <input id="loginEmail" class="field" type="email" placeholder="Email address">
+ <input id="loginPassword" class="field" type="password" placeholder="Password">
+ <button class="action" onclick="loginUser()">Login</button>
+ <button class="action" onclick="logoutUser()">Logout</button></div>
+ <p id="authMessage" class="muted"></p>`,
+
  "Courses": "<h3>📖 Courses</h3><p class=\"muted\">Choose a subject to explore its topics.</p><div class=\"item\"><b>Animal Science</b><br><button class=\"action\" onclick='openCourse(\"Animal Science\")'>Open course</button></div><div class=\"item\"><b>Agriculture</b><br><button class=\"action\" onclick='openCourse(\"Agriculture\")'>Open course</button></div><div class=\"item\"><b>Biology</b><br><button class=\"action\" onclick='openCourse(\"Biology\")'>Open course</button></div><div class=\"item\"><b>Chemistry</b><br><button class=\"action\" onclick='openCourse(\"Chemistry\")'>Open course</button></div><div class=\"item\"><b>Mathematics and Statistics</b><br><button class=\"action\" onclick='openCourse(\"Mathematics and Statistics\")'>Open course</button></div><div class=\"item\"><b>Physics</b><br><button class=\"action\" onclick='openCourse(\"Physics\")'>Open course</button></div><div class=\"item\"><b>Economics and Business</b><br><button class=\"action\" onclick='openCourse(\"Economics and Business\")'>Open course</button></div><div class=\"item\"><b>Computer Science and ICT</b><br><button class=\"action\" onclick='openCourse(\"Computer Science and ICT\")'>Open course</button></div><div class=\"item\"><b>English and Communication</b><br><button class=\"action\" onclick='openCourse(\"English and Communication\")'>Open course</button></div><div class=\"item\"><b>Environmental Science</b><br><button class=\"action\" onclick='openCourse(\"Environmental Science\")'>Open course</button></div>",
  "Quizzes": `<h3>📋 Practice Quiz</h3><p class="muted">Try this sample question. Your answer is marked immediately.</p><div class="item"><b>Animal nutrition: Which nutrient is the main source of energy in most animal diets?</b><div id="answers"><button class="answer" onclick="mark(this,false)">Minerals</button><button class="answer" onclick="mark(this,true)">Carbohydrates</button><button class="answer" onclick="mark(this,false)">Vitamins</button><button class="answer" onclick="mark(this,false)">Water</button></div><p id="feedback" class="muted"></p></div>`,
  "AI Tutor": `<h3>🧠 AI Tutor</h3><p class="muted">Ask an academic question. This first version gives you a local demo response. We will connect a secure AI service in a later stage; never put a private API key inside the app.</p><input id="aiQuestion" class="field" placeholder="Type your academic question"><button class="action" onclick="demoAsk()">Ask question</button><div id="aiReply" class="item" hidden></div>`,
@@ -115,6 +133,42 @@ function addEvent(){const name=document.getElementById('eventName').value.trim()
 function renderEvents(){const el=document.getElementById('events');if(!el)return;const list=getEvents();el.innerHTML=list.length?list.map(x=>`<div class="item">${escapeHtml(x.name)}<br><span class="muted">${new Date(x.date).toLocaleString()}</span></div>`).join(''):'<p class="muted">No timetable entries yet.</p>';}
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('.tile').forEach(b=>b.style.display=b.dataset.page.toLowerCase().includes(q)||!q?'flex':'none');});
+async function registerUser(){
+ const name=document.getElementById("regName").value.trim();
+ const email=document.getElementById("regEmail").value.trim();
+ const password=document.getElementById("regPassword").value;
+ const role=document.getElementById("regRole").value;
+ const msg=document.getElementById("authMessage");
+ if(!name||!email||!password){msg.textContent="Please complete all fields.";return;}
+ if(password.length<6){msg.textContent="Password must have at least 6 characters.";return;}
+ msg.textContent="Creating account...";
+ const {data,error}=await supabaseClient.auth.signUp({
+  email,password,
+  options:{data:{full_name:name,role:role}}
+ });
+ if(error){msg.textContent=error.message;return;}
+ msg.textContent=role==="tutor"?"Tutor application submitted. Approval is required.":"Registration successful. Check your email if confirmation is required.";
+}
+async function loginUser(){
+ const email=document.getElementById("loginEmail").value.trim();
+ const password=document.getElementById("loginPassword").value;
+ const msg=document.getElementById("authMessage");
+ msg.textContent="Signing in...";
+ const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+ if(error){msg.textContent=error.message;return;}
+ const {data:profile,error:profileError}=await supabaseClient.from("profiles").select("full_name,role,approval_status").eq("id",data.user.id).single();
+ if(profileError){msg.textContent="Login succeeded, but profile could not be loaded: "+profileError.message;return;}
+ if(profile.role==="tutor"&&profile.approval_status!=="approved"){
+  await supabaseClient.auth.signOut();
+  msg.textContent="Your tutor account is awaiting administrator approval.";
+  return;
+ }
+ msg.textContent="Welcome, "+profile.full_name+"! Role: "+profile.role;
+}
+async function logoutUser(){
+ const {error}=await supabaseClient.auth.signOut();
+ document.getElementById("authMessage").textContent=error?error.message:"You have logged out.";
+}
 </script>
 </body>
 </html>
