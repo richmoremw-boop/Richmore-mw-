@@ -139,15 +139,56 @@ async function registerUser(){
  const password=document.getElementById("regPassword").value;
  const role=document.getElementById("regRole").value;
  const msg=document.getElementById("authMessage");
- if(!name||!email||!password){msg.textContent="Please complete all fields.";return;}
- if(password.length<6){msg.textContent="Password must have at least 6 characters.";return;}
+
+ if(!name||!email||!password){
+  msg.textContent="Please complete all fields.";
+  return;
+ }
+ if(password.length<6){
+  msg.textContent="Password must have at least 6 characters.";
+  return;
+ }
+
  msg.textContent="Creating account...";
+
  const {data,error}=await supabaseClient.auth.signUp({
-  email,password,
+  email,
+  password,
   options:{data:{full_name:name,role:role}}
  });
- if(error){msg.textContent=error.message;return;}
- msg.textContent=role==="tutor"?"Tutor application submitted. Approval is required.":"Registration successful. Check your email if confirmation is required.";
+
+ if(error){
+  msg.textContent=error.message;
+  return;
+ }
+
+ if(!data.session||!data.user){
+  msg.textContent="Account created, but automatic login failed. Please check your Supabase email confirmation settings.";
+  return;
+ }
+
+ msg.textContent="Loading your dashboard...";
+
+ const {data:profile,error:profileError}=await supabaseClient
+  .from("profiles")
+  .select("full_name,role,approval_status")
+  .eq("id",data.user.id)
+  .single();
+
+ if(profileError){
+  msg.textContent="Account created, but profile could not be loaded: "+profileError.message;
+  return;
+ }
+
+ if(profile.role==="tutor"&&profile.approval_status!=="approved"){
+  await supabaseClient.auth.signOut();
+  msg.textContent="Tutor application submitted. Administrator approval is required.";
+  return;
+ }
+
+ openPage("Account");
+ renderAccountDashboard(data.user,profile);
+ msg.textContent="Registration successful. Welcome to Tidutsa Tonse!";
 }
 
 function renderAccountDashboard(user,profile){
