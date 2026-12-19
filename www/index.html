@@ -212,6 +212,19 @@ async function logoutUser(){
  const msg=document.getElementById("authMessage");
  if(msg) msg.textContent="You have logged out successfully.";
 }
+const LIVEKIT_TOKEN_URL = "https://nucyrfvhhzqxjkammwmq.supabase.co/functions/v1/Livekit_token";
+async function getLiveKitToken(roomName) {
+ const {data:{session},error}=await supabaseClient.auth.getSession();
+ if(error||!session) throw new Error("Please log in first.");
+ const response=await fetch(LIVEKIT_TOKEN_URL,{
+ method:"POST",
+ headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token,"apikey":window.SUPABASE_KEY},
+ body:JSON.stringify({room:roomName})
+ });
+ const result=await response.json();
+ if(!response.ok) throw new Error(result.error||"Live classroom connection failed.");
+ return result;
+}
 </script>
 </body>
 </html>
