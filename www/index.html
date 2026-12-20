@@ -27,6 +27,24 @@
     .answer{display:block;width:100%;text-align:left;background:#26332d;color:white;border:1px solid #43564b;padding:12px;border-radius:10px;margin:8px 0}
     footer{text-align:center;color:#899890;font-size:12px;padding:18px}
     @media(max-width:360px){.grid{gap:8px}.tile{font-size:14px;min-height:105px}.ico{font-size:24px}}
+  
+    /* MARKET WATCH */
+    .market-intro{background:linear-gradient(135deg,#0b5948,#12372d);padding:18px;border-radius:16px;margin:12px 0 18px}
+    .market-intro h4{font-size:20px;margin:0 0 8px}
+    .market-tools{display:grid;grid-template-columns:1fr;gap:9px;margin:12px 0}
+    .market-tools input,.market-tools select{width:100%;padding:12px;border-radius:10px;border:1px solid #52615a;background:#101613;color:white}
+    .market-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .market-card{overflow:hidden;background:#222a26;border:1px solid #35443c;border-radius:15px}
+    .market-card img{width:100%;height:125px;object-fit:cover;display:block;background:#31423b}
+    .market-card-body{padding:11px}
+    .market-card h4{margin:0 0 7px;font-size:16px}
+    .market-status{font-size:12px;color:#f5d58a;font-weight:bold}
+    .market-credit{font-size:10px;color:#aebbb6;margin-top:8px}
+    .market-credit a{color:#b9e5d1}
+    .market-section{margin:20px 0 10px}
+    .market-note{background:#18251f;border-left:3px solid #d5ad43;padding:12px;border-radius:8px;font-size:13px;line-height:1.5}
+    @media(max-width:360px){.market-grid{grid-template-columns:1fr}.market-card img{height:155px}}
+
   </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
@@ -60,6 +78,7 @@
     <button class="tile" data-page="Awards"><span class="ico">🏆</span>Awards</button>
     <button class="tile" data-page="Updates"><span class="ico">📢</span>Updates</button>
     <button class="tile" data-page="Opportunities"><span class="ico">💼</span>Opportunities</button>
+    <button class="tile" data-page="Market Watch"><span class="ico">📊</span>Market Watch</button>
   </div>
   <section class="panel" id="panel" aria-live="polite">
     <button class="back" id="back">← Dashboard</button>
@@ -136,6 +155,58 @@ const content = {
  "Timetable": `<h3>🗓️ My Timetable</h3><p class="muted">Add a personal study or lecture reminder. This demo saves entries on this phone.</p><input id="eventName" class="field" placeholder="Lecture or study activity"><input id="eventDate" class="field" type="datetime-local"><button class="action" onclick="addEvent()">Save to my timetable</button><div id="events"></div>`,
  "Awards": `<h3>🏆 Awards</h3><p class="muted">Celebrate academic excellence, active tutors and student leadership.</p><div class="item"><b>Student Excellence</b><p class="muted">Recognising outstanding academic performance and improvement.</p></div><div class="item"><b>Outstanding Peer Tutor</b><p class="muted">Recognising commitment to helping fellow students succeed.</p></div>`,
  "Updates": `<h3>📢 Updates</h3><p class="muted">Official announcements from Tidutsa Tonse will be published here.</p><div class="item">Welcome to Tidutsa Tonse! More learning resources and campus updates are coming.</div>`,
+
+ "Market Watch": `
+ <h3>🇲🇼 Malawi Market Watch</h3>
+ <p class="muted">Explore agricultural commodities and follow market prices across Malawi.</p>
+ <div class="market-intro">
+   <h4>Know the market. Make better decisions.</h4>
+   <p style="margin:0;color:#e2f1e9">A market information space for students, farmers, traders and agricultural communities.</p>
+ </div>
+ <div class="market-note"><b>Price information:</b> Live verified prices are not connected yet. We will only publish prices after they have been confirmed with a reliable source. No estimated prices are presented as current market prices.</div>
+ <h4 class="market-section">Explore commodities</h4>
+ <div class="market-tools">
+   <input id="marketSearch" placeholder="Search maize, rice, beans..." oninput="marketFilter()" aria-label="Search commodities">
+   <select id="marketRegion" onchange="marketFilter()" aria-label="Choose region">
+     <option value="all">All Malawi — all regions</option>
+     <option value="north">Northern Region</option>
+     <option value="central">Central Region</option>
+     <option value="south">Southern Region</option>
+   </select>
+ </div>
+ <div class="market-grid" id="marketGrid">
+   <article class="market-card" data-name="maize corn grain" data-region="all">
+     <img src="https://commons.wikimedia.org/wiki/Special:FilePath/MAIZE.jpg?width=700" alt="Maize crop" loading="lazy">
+     <div class="market-card-body"><h4>Maize</h4><div class="market-status">Price awaiting verification</div><p class="muted">Unit: To be confirmed</p><p class="muted">Market: Malawi-wide</p><div class="market-credit"><a href="https://commons.wikimedia.org/wiki/File:MAIZE.jpg" target="_blank" rel="noopener">Photo source: Wikimedia Commons</a></div></div>
+   </article>
+   <article class="market-card" data-name="rice paddy grain" data-region="all">
+     <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rice_grains.jpg?width=700" alt="Rice grains" loading="lazy">
+     <div class="market-card-body"><h4>Rice</h4><div class="market-status">Price awaiting verification</div><p class="muted">Unit: To be confirmed</p><p class="muted">Market: Malawi-wide</p><div class="market-credit"><a href="https://commons.wikimedia.org/wiki/File:Rice_grains.jpg" target="_blank" rel="noopener">Photo source: Wikimedia Commons</a></div></div>
+   </article>
+   <article class="market-card" data-name="beans pulses legumes" data-region="all">
+     <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Different_Grains.jpg?width=700" alt="Assorted grains and beans" loading="lazy">
+     <div class="market-card-body"><h4>Beans &amp; pulses</h4><div class="market-status">Price awaiting verification</div><p class="muted">Unit: To be confirmed</p><p class="muted">Market: Malawi-wide</p><div class="market-credit"><a href="https://commons.wikimedia.org/wiki/File:Different_Grains.jpg" target="_blank" rel="noopener">Photo source: Wikimedia Commons</a></div></div>
+   </article>
+   <article class="market-card" data-name="groundnuts peanuts" data-region="all">
+     <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Groundnuts_Legumes.jpg?width=700" alt="Groundnuts" loading="lazy">
+     <div class="market-card-body"><h4>Groundnuts</h4><div class="market-status">Price awaiting verification</div><p class="muted">Unit: To be confirmed</p><p class="muted">Market: Malawi-wide</p><div class="market-credit"><a href="https://commons.wikimedia.org/wiki/File:Groundnuts_Legumes.jpg" target="_blank" rel="noopener">Photo source: Wikimedia Commons</a></div></div>
+   </article>
+   <article class="market-card" data-name="soya soybeans soybean" data-region="all">
+     <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Soya_beans_grains.jpg?width=700" alt="Soya beans" loading="lazy">
+     <div class="market-card-body"><h4>Soya beans</h4><div class="market-status">Price awaiting verification</div><p class="muted">Unit: To be confirmed</p><p class="muted">Market: Malawi-wide</p><div class="market-credit"><a href="https://commons.wikimedia.org/wiki/File:Soya_beans_grains.jpg" target="_blank" rel="noopener">Photo source: Wikimedia Commons</a></div></div>
+   </article>
+   <article class="market-card" data-name="groundnut harvesting malawi agriculture" data-region="south">
+     <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Groundnut_harvesting_in_Malawi.jpg?width=700" alt="Groundnut harvesting in Malawi" loading="lazy">
+     <div class="market-card-body"><h4>Groundnut farming</h4><div class="market-status">Price awaiting verification</div><p class="muted">Unit: To be confirmed</p><p class="muted">Malawi agricultural photograph</p><div class="market-credit"><a href="https://commons.wikimedia.org/wiki/File:Groundnut_harvesting_in_Malawi.jpg" target="_blank" rel="noopener">Photo source: Wikimedia Commons</a></div></div>
+   </article>
+ </div>
+ <h4 class="market-section">Market coverage</h4>
+ <div class="item"><b>North:</b> Mzuzu, Karonga, Rumphi and surrounding markets.</div>
+ <div class="item"><b>Centre:</b> Lilongwe, Mchinji, Kasungu, Salima and surrounding markets.</div>
+ <div class="item"><b>South:</b> Blantyre, Limbe, Zomba, Mulanje, Thyolo and surrounding markets.</div>
+ <p class="muted">Market locations listed are intended coverage areas, not confirmation that prices have been collected from those markets.</p>
+ <div class="market-note"><b>Next development:</b> Connect a reliable Malawi market-price source, then add verified prices, units, market comparisons, update dates and price trends.</div>
+ `,
  "Opportunities": `<h3>💼 Opportunities</h3><p class="muted">Scholarships, internships, attachments, jobs and competitions.</p><div class="item">Opportunity listings will be added by the administration. Always verify deadlines and application details with the organisation offering the opportunity.</div>`
 };
 const panel=document.getElementById('panel'), panelContent=document.getElementById('panelContent');
@@ -171,6 +242,18 @@ function saveTopicNote(topic,course){
 const value=document.getElementById('topicNotes').value;
 localStorage.setItem('tt_notes_'+course+'_'+topic,value);
 document.getElementById('noteStatus').textContent='Notes saved successfully!';
+}
+
+
+function marketFilter(){
+ const q=(document.getElementById('marketSearch')?.value||'').toLowerCase();
+ const region=document.getElementById('marketRegion')?.value||'all';
+ document.querySelectorAll('#marketGrid .market-card').forEach(card=>{
+   const name=card.dataset.name||'';
+   const matchesName=name.includes(q);
+   const matchesRegion=region==='all'||card.dataset.region==='all'||card.dataset.region===region;
+   card.style.display=matchesName&&matchesRegion?'block':'none';
+ });
 }
 
 function openPage(name){panelContent.innerHTML=content[name]||'<h3>Not found</h3>';panel.classList.add('show');panel.scrollIntoView({behavior:'smooth'});if(name==='Timetable')renderEvents();}
