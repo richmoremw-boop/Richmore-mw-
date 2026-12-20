@@ -46,7 +46,12 @@
   <div class="grid" id="menu">
     <button class="tile" data-page="Courses"><span class="ico">📖</span>Courses</button>
     <button class="tile" data-page="Quizzes"><span class="ico">📋</span>Quizzes</button>
+<button class="tile" data-page="Video Centre"><span class="ico">🎬</span>Video Centre</button>
+<button class="tile" data-page="Live Classroom"><span class="ico">🔴</span>Live Classroom</button>
+<button class="tile" data-page="Recording Centre"><span class="ico">🎥</span>Recording Centre</button>
+<button class="tile" data-page="Study Materials"><span class="ico">📚</span>Study Materials</button>
     <button class="tile" data-page="AI Tutor"><span class="ico">🧠</span>AI Tutor</button>
+    <button class="tile" data-page="Lecturers' Contacts"><span class="ico">📞</span>Lecturers' Contacts</button>
     <button class="tile" data-page="Tutors"><span class="ico">👥</span>Tutors</button>
     <button class="tile" data-page="Account"><span class="ico">🔐</span>Account</button>
     <button class="tile" data-page="Past Papers"><span class="ico">📄</span>Past Papers</button>
@@ -81,6 +86,18 @@ const content = {
  "Courses": "<h3>📖 Courses</h3><p class=\"muted\">Choose a subject to explore its topics.</p><div class=\"item\"><b>Animal Science</b><br><button class=\"action\" onclick='openCourse(\"Animal Science\")'>Open course</button></div><div class=\"item\"><b>Agriculture</b><br><button class=\"action\" onclick='openCourse(\"Agriculture\")'>Open course</button></div><div class=\"item\"><b>Biology</b><br><button class=\"action\" onclick='openCourse(\"Biology\")'>Open course</button></div><div class=\"item\"><b>Chemistry</b><br><button class=\"action\" onclick='openCourse(\"Chemistry\")'>Open course</button></div><div class=\"item\"><b>Mathematics and Statistics</b><br><button class=\"action\" onclick='openCourse(\"Mathematics and Statistics\")'>Open course</button></div><div class=\"item\"><b>Physics</b><br><button class=\"action\" onclick='openCourse(\"Physics\")'>Open course</button></div><div class=\"item\"><b>Economics and Business</b><br><button class=\"action\" onclick='openCourse(\"Economics and Business\")'>Open course</button></div><div class=\"item\"><b>Computer Science and ICT</b><br><button class=\"action\" onclick='openCourse(\"Computer Science and ICT\")'>Open course</button></div><div class=\"item\"><b>English and Communication</b><br><button class=\"action\" onclick='openCourse(\"English and Communication\")'>Open course</button></div><div class=\"item\"><b>Environmental Science</b><br><button class=\"action\" onclick='openCourse(\"Environmental Science\")'>Open course</button></div>",
  "Quizzes": `<h3>📋 Practice Quiz</h3><p class="muted">Try this sample question. Your answer is marked immediately.</p><div class="item"><b>Animal nutrition: Which nutrient is the main source of energy in most animal diets?</b><div id="answers"><button class="answer" onclick="mark(this,false)">Minerals</button><button class="answer" onclick="mark(this,true)">Carbohydrates</button><button class="answer" onclick="mark(this,false)">Vitamins</button><button class="answer" onclick="mark(this,false)">Water</button></div><p id="feedback" class="muted"></p></div>`,
  "AI Tutor": `<h3>🧠 AI Tutor</h3><p class="muted">Ask an academic question. This first version gives you a local demo response. We will connect a secure AI service in a later stage; never put a private API key inside the app.</p><input id="aiQuestion" class="field" placeholder="Type your academic question"><button class="action" onclick="demoAsk()">Ask question</button><div id="aiReply" class="item" hidden></div>`,
+ "Lecturers' Contacts": `<h3>📞 Lecturers' Contacts</h3>
+<p class="muted">LUANAR Bunda Campus lecturer directory.</p>
+<div class="item">
+<h4>Mr Chitsamire</h4>
+<p class="muted">Basic Science Department</p>
+<a href="tel:+265997499268" class="action">Call +265 997 49 92 68</a>
+</div>
+<div class="item">
+<h4>Dr Tanganyika</h4>
+<p class="muted">Animal Science Department</p>
+<a href="tel:+265993494774" class="action">Call +265 993 49 47 74</a>
+</div>`,
  "Tutors": `<h3>👥 Tutors</h3><p class="muted">Find peer tutors and academic support.</p><div class="item"><b>Become a tutor</b><p class="muted">Tutor profiles, subjects, contact details and session schedules will be managed here.</p><button class="action" onclick="alert('Tutor applications will be enabled when student accounts are added.')">Tutor application</button></div>`,
  "Past Papers": `<h3>📄 Past Papers</h3><p class="muted">Past examination papers and marking guides will appear here.</p><div class="item">No papers uploaded yet. Tutors or administrators will be able to upload PDF papers in a later stage.</div>`,
  "Timetable": `<h3>🗓️ My Timetable</h3><p class="muted">Add a personal study or lecture reminder. This demo saves entries on this phone.</p><input id="eventName" class="field" placeholder="Lecture or study activity"><input id="eventDate" class="field" type="datetime-local"><button class="action" onclick="addEvent()">Save to my timetable</button><div id="events"></div>`,
