@@ -86,6 +86,40 @@
     .vc-credit{font-size:10px;color:#899c90;margin-top:14px;line-height:1.5}
     @media(max-width:360px){.vc-course-grid{gap:8px}.vc-course img{height:95px}.vc-hero h2{font-size:23px}}
 
+
+/* TIDUTSA TONSE RECORDING CENTRE */
+.tt-rec{color:var(--text,#fff);display:grid;gap:14px}
+.tt-rec-hero{padding:20px;border-radius:19px;background:linear-gradient(135deg,#171b39,#452c78 65%,#126b70);color:#fff;overflow:hidden}
+.tt-rec-hero h2{font-size:25px;line-height:1.2;margin:9px 0}
+.tt-rec-hero p{color:#e0d9f4;font-size:13px;line-height:1.55}
+.tt-rec-kicker{font-size:10px;letter-spacing:2px;font-weight:900;color:#c7b2ff}
+.tt-rec-primary{border:0;border-radius:12px;background:#d4bdff;color:#21143f;padding:13px 16px;font-weight:900;width:100%;font-size:14px}
+.tt-rec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tt-rec-card{border:1px solid #45405d;border-radius:15px;padding:14px;background:linear-gradient(145deg,#24233d,#192d3b);color:#fff;min-width:0}
+.tt-rec-card .tt-rec-icon{font-size:25px;margin-bottom:8px}
+.tt-rec-card h4{font-size:14px;margin:0 0 5px}
+.tt-rec-card p{font-size:11px;color:#c1c5d7;line-height:1.45;margin:0}
+.tt-rec-section{font-size:17px;margin:5px 0 0}
+.tt-rec-panel{background:var(--card,#202a24);border:1px solid var(--border,#3b4650);border-radius:15px;padding:14px}
+.tt-rec-controls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.tt-rec-controls button,.tt-rec-small{border:0;border-radius:10px;padding:12px 7px;font-weight:800;font-size:12px;background:#34304e;color:#fff}
+.tt-rec-controls button:first-child{background:#7547c9}
+.tt-rec-controls button:disabled{opacity:.4}
+.tt-rec-timer{text-align:center;font-size:32px;font-weight:900;letter-spacing:2px;font-variant-numeric:tabular-nums;margin:12px 0}
+.tt-rec-status{text-align:center;font-size:12px;color:var(--muted,#aab5b0);min-height:20px}
+.tt-rec-field{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #596078;background:#171c30;color:#fff;margin:7px 0}
+.tt-rec-list{display:grid;gap:9px;margin-top:10px}
+.tt-rec-item{padding:12px;border-radius:12px;background:#20283a;border:1px solid #414a60;color:#fff}
+.tt-rec-item h4{font-size:13px;margin:0 0 5px;overflow-wrap:anywhere}
+.tt-rec-item p{font-size:11px;color:#c0c9d7;margin:0 0 10px}
+.tt-rec-item-actions{display:flex;flex-wrap:wrap;gap:7px}
+.tt-rec-item-actions button{border:0;border-radius:8px;padding:9px 11px;background:#4c3b75;color:#fff;font-weight:700;font-size:11px}
+.tt-rec-empty{text-align:center;padding:20px 12px;border:1px dashed #69718a;border-radius:12px;color:#bfc8d9;font-size:12px;line-height:1.6}
+.tt-rec-player{width:100%;margin-top:10px}
+.tt-rec-note{font-size:11px;color:var(--muted,#aab5b0);line-height:1.5}
+.tt-rec-tag{display:inline-block;background:#34304e;color:#e1d4ff;padding:5px 9px;border-radius:30px;font-size:10px;font-weight:800}
+@media(max-width:360px){.tt-rec-grid{gap:7px}.tt-rec-card{padding:11px}.tt-rec-hero h2{font-size:22px}.tt-rec-controls{gap:5px}}
+
   </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
@@ -308,7 +342,82 @@ const content = {
  <p class="muted">Market locations listed are intended coverage areas, not confirmation that prices have been collected from those markets.</p>
  <div class="market-note"><b>Next development:</b> Connect a reliable Malawi market-price source, then add verified prices, units, market comparisons, update dates and price trends.</div>
  `,
- "Opportunities": `<h3>💼 Opportunities</h3><p class="muted">Scholarships, internships, attachments, jobs and competitions.</p><div class="item">Opportunity listings will be added by the administration. Always verify deadlines and application details with the organisation offering the opportunity.</div>`
+ "Opportunities": `<h3>💼 Opportunities</h3><p class="muted">Scholarships, internships, attachments, jobs and competitions.</p><div class="item">Opportunity listings will be added by the administration. Always verify deadlines and application details with the organisation offering the opportunity.</div>`,
+
+ "Recording Centre": `
+ <div class="tt-rec">
+   <div class="tt-rec-hero">
+     <div class="tt-rec-kicker">TIDUTSA TONSE • CREATIVE STUDIO</div>
+     <h2>Your voice. Your knowledge. Your impact.</h2>
+     <p>Record lessons, preserve your ideas and discover inspiring conversations from the university community.</p>
+     <span class="tt-rec-tag">CREATE • LEARN • INSPIRE</span>
+   </div>
+
+   <div class="tt-rec-grid">
+     <div class="tt-rec-card">
+       <div class="tt-rec-icon">🎙️</div>
+       <h4>Voice Recorder</h4>
+       <p>Record, pause, save and replay your own audio.</p>
+     </div>
+     <div class="tt-rec-card">
+       <div class="tt-rec-icon">🎧</div>
+       <h4>Podcasts</h4>
+       <p>Explore student conversations and discussions.</p>
+     </div>
+     <div class="tt-rec-card">
+       <div class="tt-rec-icon">🎥</div>
+       <h4>Interviews</h4>
+       <p>Discover conversations with lecturers and experts.</p>
+     </div>
+     <div class="tt-rec-card">
+       <div class="tt-rec-icon">📚</div>
+       <h4>Audio Library</h4>
+       <p>Find educational recordings and revision lessons.</p>
+     </div>
+   </div>
+
+   <div class="tt-rec-panel">
+     <h3 class="tt-rec-section">🎙️ Your Recording Studio</h3>
+     <p class="tt-rec-note">Use your phone microphone to make a private recording.</p>
+     <input id="ttRecTitle" class="tt-rec-field" maxlength="100" placeholder="Give your recording a title">
+     <div class="tt-rec-timer" id="ttRecTimer">00:00</div>
+     <div class="tt-rec-status" id="ttRecStatus" aria-live="polite">Ready to record</div>
+     <div class="tt-rec-controls">
+       <button id="ttRecStart" onclick="ttStartRecording()">● Record</button>
+       <button id="ttRecPause" onclick="ttPauseRecording()" disabled>Ⅱ Pause</button>
+       <button id="ttRecStop" onclick="ttStopRecording()" disabled>■ Stop</button>
+     </div>
+     <p class="tt-rec-note">Your microphone will only be used after you press Record and grant permission. Stopping a recording saves it on this device.</p>
+   </div>
+
+   <div class="tt-rec-panel">
+     <h3 class="tt-rec-section">💾 My Recordings</h3>
+     <p class="tt-rec-note">Your private recordings are stored on this device.</p>
+     <div id="ttAudioPlayer"></div>
+     <div id="ttRecordingsList" class="tt-rec-list">
+       <div class="tt-rec-empty">Loading your recordings...</div>
+     </div>
+   </div>
+
+   <div class="tt-rec-panel">
+     <h3 class="tt-rec-section">🎧 Tidutsa Podcasts</h3>
+     <p class="tt-rec-note">Student conversations, academic discussions, campus life and career stories.</p>
+     <div class="tt-rec-empty">No approved podcast episodes have been published yet. Check back when the online publishing service is connected.</div>
+   </div>
+
+   <div class="tt-rec-panel">
+     <h3 class="tt-rec-section">🎥 Tidutsa Interviews</h3>
+     <p class="tt-rec-note">Meet lecturers, graduates, agricultural experts, entrepreneurs and university leaders.</p>
+     <div class="tt-rec-empty">No approved interviews have been published yet. Approved interviews will appear here.</div>
+   </div>
+
+   <div class="tt-rec-panel">
+     <h3 class="tt-rec-section">🔒 Your privacy matters</h3>
+     <p class="tt-rec-note">Recordings remain private on your device. Public publishing will require a separate submission and administrator approval system.</p>
+   </div>
+ </div>
+ `
+
 };
 const panel=document.getElementById('panel'), panelContent=document.getElementById('panelContent');
 function openCourse(name){
@@ -419,7 +528,7 @@ function vcSurprise(){
   vcOpenLesson(vcLessons.indexOf(chosen));
 }
 
-function openPage(name){panelContent.innerHTML=content[name]||'<h3>Not found</h3>';panel.classList.add('show');panel.scrollIntoView({behavior:'smooth'});if(name==='Timetable')renderEvents();if(name==='Video Centre')vcRenderLessons();}
+function openPage(name){panelContent.innerHTML=content[name]||'<h3>Not found</h3>';panel.classList.add('show');panel.scrollIntoView({behavior:'smooth'});if(name==='Timetable')renderEvents();if(name==='Video Centre')vcRenderLessons();if(name==='Recording Centre')ttRenderSavedRecordings();}
 document.querySelectorAll('.tile').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.page)));
 document.getElementById('back').addEventListener('click',()=>panel.classList.remove('show'));
 function mark(btn,correct){document.querySelectorAll('.answer').forEach(b=>b.disabled=true);document.getElementById('feedback').textContent=correct?'Correct! Well done.':'Not quite. The correct answer is Carbohydrates.';}
@@ -581,6 +690,299 @@ async function getLiveKitToken(roomName) {
  if(!response.ok) throw new Error(result.error||"Live classroom connection failed.");
  return result;
 }
+
+
+/* TIDUTSA TONSE: PRIVATE AUDIO RECORDING SYSTEM */
+const TT_AUDIO_DB_NAME = "tidutsa_tonse_audio";
+let ttAudioDbPromise = null;
+let ttMediaRecorder = null;
+let ttMediaStream = null;
+let ttAudioChunks = [];
+let ttRecordingStartedAt = 0;
+let ttElapsedBeforePause = 0;
+let ttRecordingTimer = null;
+let ttCurrentAudioUrl = null;
+
+function ttOpenAudioDB(){
+ if(ttAudioDbPromise) return ttAudioDbPromise;
+ ttAudioDbPromise = new Promise((resolve,reject)=>{
+  if(!window.indexedDB){
+   reject(new Error("This browser does not support local audio storage."));
+   return;
+  }
+  const request=indexedDB.open(TT_AUDIO_DB_NAME,1);
+  request.onupgradeneeded=()=>{
+   const db=request.result;
+   if(!db.objectStoreNames.contains("recordings")){
+    db.createObjectStore("recordings",{keyPath:"id"});
+   }
+  };
+  request.onsuccess=()=>resolve(request.result);
+  request.onerror=()=>reject(request.error||new Error("Could not open audio storage."));
+ });
+ return ttAudioDbPromise;
+}
+
+async function ttSaveAudioRecord(record){
+ const db=await ttOpenAudioDB();
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction("recordings","readwrite");
+  tx.objectStore("recordings").put(record);
+  tx.oncomplete=()=>resolve(true);
+  tx.onerror=()=>reject(tx.error||new Error("Could not save recording."));
+  tx.onabort=()=>reject(tx.error||new Error("Recording save was cancelled."));
+ });
+}
+
+async function ttGetAudioRecords(){
+ const db=await ttOpenAudioDB();
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction("recordings","readonly");
+  const request=tx.objectStore("recordings").getAll();
+  request.onsuccess=()=>resolve((request.result||[]).sort((a,b)=>b.createdAt-a.createdAt));
+  request.onerror=()=>reject(request.error||new Error("Could not load recordings."));
+ });
+}
+
+async function ttUpdateAudioRecord(record){
+ return ttSaveAudioRecord(record);
+}
+
+async function ttDeleteAudioRecord(id){
+ const db=await ttOpenAudioDB();
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction("recordings","readwrite");
+  tx.objectStore("recordings").delete(id);
+  tx.oncomplete=()=>resolve(true);
+  tx.onerror=()=>reject(tx.error||new Error("Could not delete recording."));
+ });
+}
+
+function ttFormatTime(seconds){
+ const n=Math.max(0,Math.floor(seconds||0));
+ return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
+}
+
+function ttUpdateRecordingTimer(){
+ const el=document.getElementById("ttRecTimer");
+ if(!el)return;
+ let elapsed=ttElapsedBeforePause;
+ if(ttMediaRecorder && ttMediaRecorder.state==="recording"){
+  elapsed+=(Date.now()-ttRecordingStartedAt)/1000;
+ }
+ el.textContent=ttFormatTime(elapsed);
+}
+
+function ttRecordingStatus(message){
+ const el=document.getElementById("ttRecStatus");
+ if(el)el.textContent=message;
+}
+
+function ttSetRecordingButtons(state){
+ const start=document.getElementById("ttRecStart");
+ const pause=document.getElementById("ttRecPause");
+ const stop=document.getElementById("ttRecStop");
+ if(!start||!pause||!stop)return;
+ start.disabled=state!=="idle";
+ pause.disabled=state!=="recording"&&state!=="paused";
+ stop.disabled=state!=="recording"&&state!=="paused";
+ pause.textContent=state==="paused"?"▶ Resume":"Ⅱ Pause";
+}
+
+async function ttStartRecording(){
+ if(ttMediaRecorder && ttMediaRecorder.state!=="inactive"){
+  ttRecordingStatus("A recording is already in progress.");
+  return;
+ }
+ if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder){
+  ttRecordingStatus("Audio recording is not supported in this app version or browser.");
+  alert("Your current Android WebView does not support the required audio recording features. Please update Android System WebView or Chrome and try again.");
+  return;
+ }
+
+ const titleInput=document.getElementById("ttRecTitle");
+ if(titleInput && !titleInput.value.trim()){
+  titleInput.value="My Audio Recording";
+ }
+
+ try{
+  ttRecordingStatus("Requesting microphone permission...");
+  ttMediaStream=await navigator.mediaDevices.getUserMedia({audio:true});
+  const types=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg"];
+  let options={};
+  if(MediaRecorder.isTypeSupported){
+   const supported=types.find(t=>MediaRecorder.isTypeSupported(t));
+   if(supported)options.mimeType=supported;
+  }
+
+  ttAudioChunks=[];
+  ttMediaRecorder=new MediaRecorder(ttMediaStream,options);
+  ttElapsedBeforePause=0;
+  ttRecordingStartedAt=Date.now();
+
+  ttMediaRecorder.ondataavailable=(event)=>{
+   if(event.data && event.data.size>0)ttAudioChunks.push(event.data);
+  };
+
+  ttMediaRecorder.onerror=(event)=>{
+   ttRecordingStatus("Recording error: "+(event.error?.message||"Unknown error"));
+  };
+
+  ttMediaRecorder.onstop=async()=>{
+   clearInterval(ttRecordingTimer);
+   ttRecordingTimer=null;
+   if(ttMediaStream)ttMediaStream.getTracks().forEach(track=>track.stop());
+   ttMediaStream=null;
+
+   const type=ttMediaRecorder?.mimeType||ttAudioChunks[0]?.type||"audio/webm";
+   const blob=new Blob(ttAudioChunks,{type});
+   ttMediaRecorder=null;
+
+   if(!blob.size){
+    ttRecordingStatus("No audio was captured. Please try again.");
+    ttSetRecordingButtons("idle");
+    return;
+   }
+
+   try{
+    const title=document.getElementById("ttRecTitle")?.value.trim()||"My Audio Recording";
+    const record={
+     id:(window.crypto?.randomUUID?.()||("tt"+Date.now()+Math.random().toString(16).slice(2))),
+     title:title.slice(0,100),
+     blob,
+     mimeType:type,
+     createdAt:Date.now(),
+     duration:Math.round(ttElapsedBeforePause)
+    };
+    await ttSaveAudioRecord(record);
+    ttRecordingStatus("Recording saved successfully on this device.");
+    await ttRenderSavedRecordings();
+   }catch(error){
+    console.error("Audio save failed:",error);
+    ttRecordingStatus("The recording was made, but saving failed: "+error.message);
+    alert("Could not save this recording. Please check available device storage.");
+   }
+   ttSetRecordingButtons("idle");
+   ttAudioChunks=[];
+  };
+
+  ttMediaRecorder.start(1000);
+  ttRecordingTimer=setInterval(ttUpdateRecordingTimer,500);
+  ttRecordingStatus("Recording in progress. Speak clearly into your microphone.");
+  ttSetRecordingButtons("recording");
+  ttUpdateRecordingTimer();
+ }catch(error){
+  console.error("Microphone error:",error);
+  if(ttMediaStream)ttMediaStream.getTracks().forEach(track=>track.stop());
+  ttMediaStream=null;
+  ttMediaRecorder=null;
+  ttSetRecordingButtons("idle");
+  ttRecordingStatus("Microphone unavailable: "+error.message);
+  alert("Could not access the microphone. Please allow microphone permission for Tidutsa Tonse in Android settings and try again.");
+ }
+}
+
+function ttPauseRecording(){
+ if(!ttMediaRecorder)return;
+ if(ttMediaRecorder.state==="recording"){
+  ttElapsedBeforePause+=(Date.now()-ttRecordingStartedAt)/1000;
+  ttMediaRecorder.pause();
+  clearInterval(ttRecordingTimer);
+  ttRecordingTimer=null;
+  ttRecordingStatus("Recording paused. Press Resume when ready.");
+  ttSetRecordingButtons("paused");
+  ttUpdateRecordingTimer();
+ }else if(ttMediaRecorder.state==="paused"){
+  ttRecordingStartedAt=Date.now();
+  ttMediaRecorder.resume();
+  ttRecordingTimer=setInterval(ttUpdateRecordingTimer,500);
+  ttRecordingStatus("Recording resumed.");
+  ttSetRecordingButtons("recording");
+ }
+}
+
+function ttStopRecording(){
+ if(!ttMediaRecorder || ttMediaRecorder.state==="inactive")return;
+ if(ttMediaRecorder.state==="recording"){
+  ttElapsedBeforePause+=(Date.now()-ttRecordingStartedAt)/1000;
+ }
+ clearInterval(ttRecordingTimer);
+ ttRecordingTimer=null;
+ ttMediaRecorder.stop();
+ ttRecordingStatus("Finishing and saving your recording...");
+ ttSetRecordingButtons("saving");
+}
+
+async function ttRenderSavedRecordings(){
+ const list=document.getElementById("ttRecordingsList");
+ if(!list)return;
+ try{
+  const records=await ttGetAudioRecords();
+  if(!document.getElementById("ttRecordingsList"))return;
+  if(!records.length){
+   list.innerHTML='<div class="tt-rec-empty">🎙️<br>No recordings saved yet.<br>Make your first recording above. It will appear here.</div>';
+   return;
+  }
+  list.innerHTML=records.map(r=>`
+   <div class="tt-rec-item">
+    <h4>🎵 ${escapeHtml(String(r.title||"Untitled recording"))}</h4>
+    <p>${new Date(r.createdAt).toLocaleString()} · ${ttFormatTime(r.duration)} · Private</p>
+    <div class="tt-rec-item-actions">
+     <button onclick="ttPlayRecording('${r.id}')">▶ Play</button>
+     <button onclick="ttRenameRecording('${r.id}')">✎ Rename</button>
+     <button onclick="ttDeleteRecording('${r.id}')">Delete</button>
+    </div>
+   </div>`).join("");
+ }catch(error){
+  console.error("Could not load recordings:",error);
+  list.innerHTML='<div class="tt-rec-empty">Could not load local recordings: '+escapeHtml(error.message)+'</div>';
+ }
+}
+
+async function ttPlayRecording(id){
+ try{
+  const records=await ttGetAudioRecords();
+  const record=records.find(r=>r.id===id);
+  if(!record)throw new Error("Recording not found.");
+  if(ttCurrentAudioUrl)URL.revokeObjectURL(ttCurrentAudioUrl);
+  ttCurrentAudioUrl=URL.createObjectURL(record.blob);
+  const player=document.getElementById("ttAudioPlayer");
+  if(!player)return;
+  player.innerHTML='<div class="tt-rec-item"><h4>Now playing: '+escapeHtml(record.title)+'</h4><audio class="tt-rec-player" controls autoplay preload="metadata"></audio></div>';
+  player.querySelector("audio").src=ttCurrentAudioUrl;
+ }catch(error){
+  alert("Could not play this recording: "+error.message);
+ }
+}
+
+async function ttRenameRecording(id){
+ try{
+  const records=await ttGetAudioRecords();
+  const record=records.find(r=>r.id===id);
+  if(!record)return;
+  const name=prompt("Enter a new recording title:",record.title);
+  if(name===null)return;
+  if(!name.trim()){alert("Please enter a title.");return;}
+  record.title=name.trim().slice(0,100);
+  await ttUpdateAudioRecord(record);
+  await ttRenderSavedRecordings();
+ }catch(error){alert("Could not rename recording: "+error.message);}
+}
+
+async function ttDeleteRecording(id){
+ if(!confirm("Delete this recording permanently from this device?"))return;
+ try{
+  await ttDeleteAudioRecord(id);
+  await ttRenderSavedRecordings();
+  const player=document.getElementById("ttAudioPlayer");
+  if(player)player.innerHTML="";
+  if(ttCurrentAudioUrl){
+   URL.revokeObjectURL(ttCurrentAudioUrl);
+   ttCurrentAudioUrl=null;
+  }
+ }catch(error){alert("Could not delete recording: "+error.message);}
+}
+
 </script>
 </body>
 </html>
