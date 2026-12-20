@@ -120,11 +120,117 @@
 .tt-rec-tag{display:inline-block;background:#34304e;color:#e1d4ff;padding:5px 9px;border-radius:30px;font-size:10px;font-weight:800}
 @media(max-width:360px){.tt-rec-grid{gap:7px}.tt-rec-card{padding:11px}.tt-rec-hero h2{font-size:22px}.tt-rec-controls{gap:5px}}
 
+  
+/* TIDUTSA TONSE AUTHENTICATION */
+body.app-locked{background:#f3f6fc;color:#14213d}
+body.app-locked header.hero,
+body.app-locked main,
+body.app-locked footer{display:none!important}
+#ttAuthGate{display:none;min-height:100vh;background:linear-gradient(155deg,#e9f2ff,#fff 55%,#edf5ff);padding:30px 19px 35px;align-items:center;justify-content:center}
+body.app-locked #ttAuthGate{display:flex}
+.tt-auth-wrap{width:100%;max-width:430px;margin:auto}
+.tt-auth-brand{text-align:center;margin-bottom:24px}
+.tt-auth-logo{font-size:58px;line-height:1.2}
+.tt-auth-brand h1{font-size:30px;letter-spacing:1px;color:#104b9c;margin:7px 0}
+.tt-auth-brand p{font-size:12px;letter-spacing:1.5px;color:#16865d;font-weight:800}
+.tt-auth-card{background:#fff;border:1px solid #e1eafa;border-radius:25px;padding:25px 20px;box-shadow:0 12px 35px #173c7514}
+.tt-auth-card h2{text-align:center;color:#142c58;font-size:25px;margin:4px 0 8px}
+.tt-auth-sub{text-align:center;color:#72809a;font-size:13px;line-height:1.5;margin:0 0 20px}
+.tt-auth-field{display:block;width:100%;padding:15px;margin:10px 0;border:1px solid #dce5f2;border-radius:12px;background:#f7f9fd;color:#14213d;font-size:14px;outline:none}
+.tt-auth-field:focus{border-color:#2678dc;box-shadow:0 0 0 3px #2678dc18}
+.tt-auth-btn{display:block;width:100%;border:0;border-radius:12px;padding:15px;background:linear-gradient(100deg,#0864d8,#2589ef);color:white;font-weight:800;font-size:15px;margin:14px 0;cursor:pointer}
+.tt-auth-secondary{background:#fff;color:#1765bd;border:1px solid #b9d1f1}
+.tt-auth-links{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:13px 0}
+.tt-auth-link{border:0;background:none;color:#1768c5;font-size:13px;font-weight:700;padding:5px;cursor:pointer}
+.tt-auth-switch{text-align:center;color:#65738c;font-size:13px;margin-top:18px}
+.tt-auth-message{font-size:13px;line-height:1.5;text-align:center;color:#1768a9;margin-top:12px;overflow-wrap:anywhere}
+.tt-auth-note{font-size:11px;line-height:1.5;text-align:center;color:#8290a5;margin-top:20px}
+.tt-auth-hidden{display:none!important}
+@media(max-width:360px){#ttAuthGate{padding:20px 12px}.tt-auth-card{padding:21px 15px}.tt-auth-brand h1{font-size:26px}}
+
   </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 </head>
-<body>
+<body class="app-locked">
+
+<div id="ttAuthGate">
+ <div class="tt-auth-wrap">
+  <div class="tt-auth-brand">
+   <div class="tt-auth-logo">🎓</div>
+   <h1>TIDUTSA TONSE</h1>
+   <p>LEARN • CONNECT • SUCCEED</p>
+  </div>
+
+  <div class="tt-auth-card">
+   <section id="ttLoginView">
+    <h2>Welcome Back!</h2>
+    <p class="tt-auth-sub">Log in to your personal learning account.</p>
+    <input id="authLoginEmail" class="tt-auth-field" type="email" autocomplete="email" placeholder="Email address">
+    <input id="authLoginPassword" class="tt-auth-field" type="password" autocomplete="current-password" placeholder="Password">
+    <div class="tt-auth-links">
+     <button class="tt-auth-link" onclick="ttShowAuth('reset')">Forgot password?</button>
+     <button class="tt-auth-link" onclick="ttMagicLink()">Login with email link</button>
+    </div>
+    <button class="tt-auth-btn" onclick="loginUser()">LOG IN</button>
+    <div class="tt-auth-switch">Don't have an account?
+     <button class="tt-auth-link" onclick="ttShowAuth('signup')">Sign up</button>
+    </div>
+   </section>
+
+   <section id="ttSignupView" class="tt-auth-hidden">
+    <h2>Create Account</h2>
+    <p class="tt-auth-sub">Join the Tidutsa Tonse student community.</p>
+    <input id="authRegName" class="tt-auth-field" autocomplete="name" placeholder="Full name">
+    <input id="authRegEmail" class="tt-auth-field" type="email" autocomplete="email" placeholder="Email address">
+    <input id="authRegNumber" class="tt-auth-field" placeholder="University registration number (optional)">
+    <input id="authRegUniversity" class="tt-auth-field" placeholder="University">
+    <input id="authRegCampus" class="tt-auth-field" placeholder="Campus">
+    <input id="authRegProgramme" class="tt-auth-field" placeholder="Programme of study">
+    <select id="authRegYear" class="tt-auth-field">
+     <option value="">Year of study</option>
+     <option>Year 1</option><option>Year 2</option>
+     <option>Year 3</option><option>Year 4</option>
+     <option>Year 5</option><option>Other</option>
+    </select>
+    <input id="authRegPassword" class="tt-auth-field" type="password" autocomplete="new-password" placeholder="Create password (at least 6 characters)">
+    <input id="authRegConfirm" class="tt-auth-field" type="password" autocomplete="new-password" placeholder="Confirm password">
+    <button class="tt-auth-btn" onclick="registerUser()">CREATE MY ACCOUNT</button>
+    <div class="tt-auth-switch">Already registered?
+     <button class="tt-auth-link" onclick="ttShowAuth('login')">Log in</button>
+    </div>
+   </section>
+
+   <section id="ttVerifyView" class="tt-auth-hidden">
+    <h2>Verify Your Email</h2>
+    <div style="text-align:center;font-size:55px;margin:18px">📩</div>
+    <p class="tt-auth-sub">We have sent an account verification link to your email address. Open that email and click the link to activate your account.</p>
+    <button class="tt-auth-btn" onclick="ttShowAuth('login')">GO TO LOGIN</button>
+    <button class="tt-auth-link" style="width:100%" onclick="ttResendVerification()">Resend verification email</button>
+   </section>
+
+   <section id="ttResetView" class="tt-auth-hidden">
+    <h2>Reset Password</h2>
+    <p class="tt-auth-sub">Enter your email address and we will send you a password recovery link.</p>
+    <input id="authResetEmail" class="tt-auth-field" type="email" placeholder="Email address">
+    <button class="tt-auth-btn" onclick="ttForgotPassword()">SEND RECOVERY LINK</button>
+    <button class="tt-auth-link" style="width:100%" onclick="ttShowAuth('login')">Back to login</button>
+   </section>
+
+   <section id="ttPasswordUpdateView" class="tt-auth-hidden">
+    <h2>Create a New Password</h2>
+    <p class="tt-auth-sub">Enter and confirm your new password.</p>
+    <input id="ttRecoveredPassword" class="tt-auth-field" type="password" autocomplete="new-password" placeholder="New password">
+    <input id="ttRecoveredPasswordConfirm" class="tt-auth-field" type="password" autocomplete="new-password" placeholder="Confirm new password">
+    <button class="tt-auth-btn" onclick="ttUpdateRecoveredPassword()">SAVE NEW PASSWORD</button>
+   </section>
+
+   <p id="authMessage" class="tt-auth-message" aria-live="polite"></p>
+  </div>
+  <p class="tt-auth-note">Your university. Your learning. Your future.<br>© Tidutsa Tonse</p>
+ </div>
+</div>
+
 <header class="hero">
   <div class="brand"><h1>TIDUTSA TONSE</h1><span style="font-size:38px">🎓</span></div>
   <p class="tag">Learn together. Succeed together.</p>
@@ -184,21 +290,23 @@ function initSupabaseClient() {
 
 initSupabaseClient();
 const content = {
- "Account": `<h3>🔐 Tidutsa Tonse Account</h3>
- <div class="item"><h4>Create an account</h4>
- <input id="regName" class="field" placeholder="Full name">
- <input id="regEmail" class="field" type="email" placeholder="Email address">
- <input id="regPassword" class="field" type="password" placeholder="Password">
- <select id="regRole" class="field"><option value="student">Student</option><option value="tutor">Tutor</option></select>
- <button class="action" onclick="registerUser()">Register</button></div>
- <div class="item"><h4>Login</h4>
- <input id="loginEmail" class="field" type="email" placeholder="Email address">
- <input id="loginPassword" class="field" type="password" placeholder="Password">
- <button class="action" onclick="loginUser()">Login</button>
- <button class="action" onclick="logoutUser()">Logout</button></div>
- <p id="authMessage" class="muted"></p>`,
-
- "Video Centre": `
+ "Account": `<h3>👤 My Personal Account</h3>
+ <div id="ttProfileContent" class="item">
+  <p>Loading your personal profile...</p>
+ </div>
+ <div class="item">
+  <h4>🔒 Change Password</h4>
+  <input id="ttNewAccountPassword" class="field" type="password" placeholder="New password">
+  <input id="ttConfirmAccountPassword" class="field" type="password" placeholder="Confirm new password">
+  <button class="action" onclick="ttChangeAccountPassword()">Update Password</button>
+  <p id="ttPasswordMessage" class="muted"></p>
+ </div>
+ <div class="item">
+  <h4>Account security</h4>
+  <p class="muted">Keep your password private. Always log out when using a shared device.</p>
+  <button class="action" onclick="logoutUser()">Log Out</button>
+ </div>`,
+"Video Centre": `
  <div class="vc-wrap">
    <div class="vc-hero">
      <div class="vc-kicker">TIDUTSA TONSE • LEARNING HUB</div>
@@ -528,7 +636,16 @@ function vcSurprise(){
   vcOpenLesson(vcLessons.indexOf(chosen));
 }
 
-function openPage(name){panelContent.innerHTML=content[name]||'<h3>Not found</h3>';panel.classList.add('show');panel.scrollIntoView({behavior:'smooth'});if(name==='Timetable')renderEvents();if(name==='Video Centre')vcRenderLessons();if(name==='Recording Centre')ttRenderSavedRecordings();}
+function openPage(name){
+ window.ttCurrentPage=name;
+ panelContent.innerHTML=content[name]||'<h3>Not found</h3>';
+ panel.classList.add('show');
+ panel.scrollIntoView({behavior:'smooth'});
+ if(name==='Timetable')renderEvents();
+ if(name==='Video Centre')vcRenderLessons();
+ if(name==='Recording Centre')ttRenderSavedRecordings();
+ if(name==='Account')renderAccountDashboard(window.ttCurrentUser,window.ttCurrentProfile);
+}
 document.querySelectorAll('.tile').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.page)));
 document.getElementById('back').addEventListener('click',()=>panel.classList.remove('show'));
 function mark(btn,correct){document.querySelectorAll('.answer').forEach(b=>b.disabled=true);document.getElementById('feedback').textContent=correct?'Correct! Well done.':'Not quite. The correct answer is Carbohydrates.';}
@@ -538,143 +655,347 @@ function addEvent(){const name=document.getElementById('eventName').value.trim()
 function renderEvents(){const el=document.getElementById('events');if(!el)return;const list=getEvents();el.innerHTML=list.length?list.map(x=>`<div class="item">${escapeHtml(x.name)}<br><span class="muted">${new Date(x.date).toLocaleString()}</span></div>`).join(''):'<p class="muted">No timetable entries yet.</p>';}
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('.tile').forEach(b=>b.style.display=b.dataset.page.toLowerCase().includes(q)||!q?'flex':'none');});
-async function registerUser(){
- if(!initSupabaseClient()){
-  const msg=document.getElementById("authMessage");
-  if(msg) msg.textContent="Account services are temporarily unavailable. Please check your internet connection and try again.";
-  return;
- }
 
- const name=document.getElementById("regName").value.trim();
- const email=document.getElementById("regEmail").value.trim();
- const password=document.getElementById("regPassword").value;
- const role=document.getElementById("regRole").value;
- const msg=document.getElementById("authMessage");
-
- if(!name||!email||!password){
-  msg.textContent="Please complete all fields.";
-  return;
- }
- if(password.length<6){
-  msg.textContent="Password must have at least 6 characters.";
-  return;
- }
-
- msg.textContent="Creating account...";
-
- const {data,error}=await supabaseClient.auth.signUp({
-  email,
-  password,
-  options:{data:{full_name:name,role:role}}
+function ttShowAuth(view){
+ const ids={
+  login:"ttLoginView",
+  signup:"ttSignupView",
+  verify:"ttVerifyView",
+  reset:"ttResetView",
+  passwordUpdate:"ttPasswordUpdateView"
+ };
+ Object.values(ids).forEach(id=>{
+  const el=document.getElementById(id);
+  if(el)el.classList.add("tt-auth-hidden");
  });
+ const selected=document.getElementById(ids[view]||ids.login);
+ if(selected)selected.classList.remove("tt-auth-hidden");
+ const msg=document.getElementById("authMessage");
+ if(msg)msg.textContent="";
+}
 
- if(error){
-  msg.textContent=error.message;
-  return;
+function ttAuthMessage(message){
+ const el=document.getElementById("authMessage");
+ if(el)el.textContent=message;
+}
+
+function ttOpenApp(){
+ document.body.classList.remove("app-locked");
+ const gate=document.getElementById("ttAuthGate");
+ if(gate)gate.style.display="none";
+}
+
+function ttLockApp(){
+ document.body.classList.add("app-locked");
+ const gate=document.getElementById("ttAuthGate");
+ if(gate)gate.style.display="";
+ ttShowAuth("login");
+}
+
+async function ttFinishLogin(user){
+ if(!user)return;
+
+ if(window.ttFinishLoginPromise){
+  return window.ttFinishLoginPromise;
  }
 
- if(!data.session||!data.user){
-  msg.textContent="Account created, but automatic login failed. Please check your Supabase email confirmation settings.";
-  return;
+ window.ttFinishLoginPromise=(async()=>{
+  try{
+   const result=await supabaseClient
+    .from("profiles")
+    .select("full_name,role,approval_status")
+    .eq("id",user.id)
+    .single();
+
+   if(result.error||!result.data){
+    ttLockApp();
+    ttAuthMessage("Your account is signed in, but your profile could not be loaded. Please contact the administrator.");
+    console.error("Profile loading error:",result.error);
+    return;
+   }
+
+   const profile=result.data;
+
+   if(profile.role==="tutor"&&profile.approval_status!=="approved"){
+    await supabaseClient.auth.signOut();
+    ttLockApp();
+    ttAuthMessage("Your tutor account is awaiting administrator approval.");
+    return;
+   }
+
+   window.ttCurrentUser=user;
+   window.ttCurrentProfile=profile;
+
+   ttOpenApp();
+
+   const welcome=document.getElementById("welcomeText");
+   if(welcome){
+    welcome.textContent="WELCOME, "+String(profile.full_name||"STUDENT").toUpperCase()+"!";
+   }
+
+   renderAccountDashboard(user,profile);
+
+  }catch(error){
+   console.error("Login completion error:",error);
+   ttLockApp();
+   ttAuthMessage("Unable to load your account. Please try again.");
+  }
+ })();
+
+ try{
+  return await window.ttFinishLoginPromise;
+ }finally{
+  window.ttFinishLoginPromise=null;
  }
-
- msg.textContent="Loading your dashboard...";
-
- const {data:profile,error:profileError}=await supabaseClient
-  .from("profiles")
-  .select("full_name,role,approval_status")
-  .eq("id",data.user.id)
-  .single();
-
- if(profileError){
-  msg.textContent="Account created, but profile could not be loaded: "+profileError.message;
-  return;
- }
-
- if(profile.role==="tutor"&&profile.approval_status!=="approved"){
-  await supabaseClient.auth.signOut();
-  msg.textContent="Tutor application submitted. Administrator approval is required.";
-  return;
- }
-
- openPage("Account");
- renderAccountDashboard(data.user,profile);
- msg.textContent="Registration successful. Welcome to Tidutsa Tonse!";
 }
 
 function renderAccountDashboard(user,profile){
- const name=escapeHtml(String(profile.full_name||"Student"));
- const email=escapeHtml(String(user.email||""));
- const role=escapeHtml(String(profile.role||"student"));
- const status=escapeHtml(String(profile.approval_status||"pending"));
+ const target=document.getElementById("ttProfileContent");
+ if(!target||!user||!profile)return;
 
- panelContent.innerHTML=`
- <h3>👤 My Account</h3>
- <div class="item">
- <h4>Welcome, ${name}!</h4>
- <p><b>Email:</b> ${email}</p>
- <p><b>Role:</b> ${role}</p>
- <p><b>Account status:</b> ${status}</p>
- <p class="muted">You are signed in to Tidutsa Tonse.</p>
- <button class="action" onclick="logoutUser()">Logout</button>
- </div>`;
- panel.classList.add('show');
- panel.scrollIntoView({behavior:'smooth'});
+ const meta=user.user_metadata||{};
+ const safe=value=>escapeHtml(String(value||"Not provided"));
+
+ target.innerHTML=`
+  <h4>👤 ${safe(profile.full_name||"Student")}</h4>
+  <p><strong>Email:</strong> ${safe(user.email)}</p>
+  <p><strong>Role:</strong> ${safe(profile.role)}</p>
+  <p><strong>Account status:</strong> ${safe(profile.approval_status)}</p>
+  <p><strong>Registration number:</strong> ${safe(meta.registration_number)}</p>
+  <p><strong>University:</strong> ${safe(meta.university)}</p>
+  <p><strong>Campus:</strong> ${safe(meta.campus)}</p>
+  <p><strong>Programme:</strong> ${safe(meta.programme)}</p>
+  <p><strong>Year of study:</strong> ${safe(meta.year_of_study)}</p>
+  <p class="muted">Your personal account details.</p>
+ `;
+}
+
+async function ttChangeAccountPassword(){
+ const password=document.getElementById("ttNewAccountPassword").value;
+ const confirm=document.getElementById("ttConfirmAccountPassword").value;
+ const message=document.getElementById("ttPasswordMessage");
+
+ if(!password||!confirm){
+  message.textContent="Enter and confirm your new password.";
+  return;
+ }
+ if(password.length<6){
+  message.textContent="Password must contain at least 6 characters.";
+  return;
+ }
+ if(password!==confirm){
+  message.textContent="The passwords do not match.";
+  return;
+ }
+
+ message.textContent="Updating password...";
+ const {error}=await supabaseClient.auth.updateUser({password});
+
+ message.textContent=error?error.message:"Your password has been updated successfully.";
+
+ if(!error){
+  document.getElementById("ttNewAccountPassword").value="";
+  document.getElementById("ttConfirmAccountPassword").value="";
+ }
+}
+
+async function registerUser(){
+ if(!initSupabaseClient()){
+  ttAuthMessage("Account service unavailable. Check your internet connection.");
+  return;
+ }
+
+ const name=document.getElementById("authRegName").value.trim();
+ const email=document.getElementById("authRegEmail").value.trim();
+ const password=document.getElementById("authRegPassword").value;
+ const confirm=document.getElementById("authRegConfirm").value;
+
+ if(!name||!email||!password||!confirm){
+  ttAuthMessage("Please complete your name, email and password fields.");
+  return;
+ }
+ if(password.length<6){
+  ttAuthMessage("Your password must contain at least 6 characters.");
+  return;
+ }
+ if(password!==confirm){
+  ttAuthMessage("Your passwords do not match.");
+  return;
+ }
+
+ const metadata={
+  full_name:name,
+  role:"student",
+  registration_number:document.getElementById("authRegNumber").value.trim(),
+  university:document.getElementById("authRegUniversity").value.trim(),
+  campus:document.getElementById("authRegCampus").value.trim(),
+  programme:document.getElementById("authRegProgramme").value.trim(),
+  year_of_study:document.getElementById("authRegYear").value
+ };
+
+ ttAuthMessage("Creating your account...");
+
+ const {data,error}=await supabaseClient.auth.signUp({
+  email,password,
+  options:{
+   data:metadata,
+   emailRedirectTo:window.location.origin+window.location.pathname
+  }
+ });
+
+ if(error){
+  ttAuthMessage(error.message);
+  return;
+ }
+
+ if(data.session&&data.user){
+  await ttFinishLogin(data.user);
+ }else{
+  window.ttPendingVerificationEmail=email;
+  ttShowAuth("verify");
+  ttAuthMessage("Account created. Check your email and click the verification link.");
+ }
 }
 
 async function loginUser(){
  if(!initSupabaseClient()){
-  const msg=document.getElementById("authMessage");
-  if(msg) msg.textContent="Account services are temporarily unavailable. Please check your internet connection and try again.";
+  ttAuthMessage("Account service unavailable. Check your internet connection.");
   return;
  }
 
- const email=document.getElementById("loginEmail").value.trim();
- const password=document.getElementById("loginPassword").value;
- const msg=document.getElementById("authMessage");
+ const email=document.getElementById("authLoginEmail").value.trim();
+ const password=document.getElementById("authLoginPassword").value;
 
  if(!email||!password){
-  msg.textContent="Enter your email address and password.";
+  ttAuthMessage("Enter your email address and password.");
   return;
  }
 
- msg.textContent="Signing in...";
+ ttAuthMessage("Signing in...");
+
  const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
 
- if(error){msg.textContent=error.message;return;}
-
- const {data:profile,error:profileError}=await supabaseClient
-  .from("profiles")
-  .select("full_name,role,approval_status")
-  .eq("id",data.user.id)
-  .single();
-
- if(profileError){
-  msg.textContent="Login succeeded, but profile could not be loaded: "+profileError.message;
+ if(error){
+  ttAuthMessage(error.message);
   return;
  }
 
- if(profile.role==="tutor"&&profile.approval_status!=="approved"){
-  await supabaseClient.auth.signOut();
-  msg.textContent="Your tutor account is awaiting administrator approval.";
+ await ttFinishLogin(data.user);
+}
+
+async function ttMagicLink(){
+ if(!initSupabaseClient())return ttAuthMessage("Authentication service unavailable.");
+ const email=document.getElementById("authLoginEmail").value.trim();
+ if(!email)return ttAuthMessage("Enter your email address first.");
+
+ ttAuthMessage("Sending your secure login link...");
+ const {error}=await supabaseClient.auth.signInWithOtp({
+  email,
+  options:{emailRedirectTo:window.location.origin+window.location.pathname}
+ });
+ ttAuthMessage(error?error.message:"Login link sent. Check your email inbox.");
+}
+
+async function ttForgotPassword(){
+ if(!initSupabaseClient())return ttAuthMessage("Authentication service unavailable.");
+ const reset=document.getElementById("authResetEmail");
+ const login=document.getElementById("authLoginEmail");
+ const email=(reset.value||login.value).trim();
+ if(!email)return ttAuthMessage("Enter your email address.");
+
+ ttAuthMessage("Sending recovery link...");
+ const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{
+  redirectTo:window.location.origin+window.location.pathname
+ });
+ ttAuthMessage(error?error.message:"Password recovery link sent. Check your email.");
+}
+
+
+async function ttUpdateRecoveredPassword(){
+ const password=document.getElementById("ttRecoveredPassword").value;
+ const confirm=document.getElementById("ttRecoveredPasswordConfirm").value;
+
+ if(!password||!confirm){
+  ttAuthMessage("Enter and confirm your new password.");
+  return;
+ }
+ if(password.length<6){
+  ttAuthMessage("Your password must contain at least 6 characters.");
+  return;
+ }
+ if(password!==confirm){
+  ttAuthMessage("Your passwords do not match.");
   return;
  }
 
- renderAccountDashboard(data.user,profile);
+ ttAuthMessage("Updating your password...");
+ const {error}=await supabaseClient.auth.updateUser({password});
+
+ if(error){
+  ttAuthMessage(error.message);
+  return;
+ }
+
+ await supabaseClient.auth.signOut();
+ ttShowAuth("login");
+ ttAuthMessage("Password updated successfully. Please log in with your new password.");
+}
+
+async function ttResendVerification(){
+ if(!initSupabaseClient())return;
+ const email=window.ttPendingVerificationEmail||
+  document.getElementById("authRegEmail").value.trim();
+ if(!email)return ttAuthMessage("Enter your email address again.");
+ const {error}=await supabaseClient.auth.resend({
+  type:"signup",email,
+  options:{emailRedirectTo:window.location.origin+window.location.pathname}
+ });
+ ttAuthMessage(error?error.message:"Verification email sent again. Check your inbox.");
 }
 
 async function logoutUser(){
+ if(!initSupabaseClient())return;
+ const {error}=await supabaseClient.auth.signOut();
+ if(error){alert(error.message);return;}
+ ttLockApp();
+ ttAuthMessage("You have logged out successfully.");
+}
+
+async function ttStartAuthentication(){
  if(!initSupabaseClient()){
-  alert("Account services are temporarily unavailable. Please try again.");
+  ttLockApp();
+  ttAuthMessage("Cannot connect to authentication service. Check your internet connection.");
   return;
  }
 
- const {error}=await supabaseClient.auth.signOut();
- if(error){alert(error.message);return;}
- openPage("Account");
- const msg=document.getElementById("authMessage");
- if(msg) msg.textContent="You have logged out successfully.";
+ ttLockApp();
+
+ const {data,error}=await supabaseClient.auth.getSession();
+ if(error){
+  ttAuthMessage("Could not check your login session: "+error.message);
+  return;
+ }
+
+ if(data.session&&data.session.user){
+  await ttFinishLogin(data.session.user);
+ }else{
+  ttShowAuth("login");
+ }
+
+ supabaseClient.auth.onAuthStateChange((event,session)=>{
+  if(event==="PASSWORD_RECOVERY"){
+   window.ttRecoveryFlow=true;
+   ttLockApp();
+   ttShowAuth("passwordUpdate");
+  }else if(event==="SIGNED_OUT"){
+   window.ttRecoveryFlow=false;
+   ttLockApp();
+  }else if(event==="SIGNED_IN"&&session&&!window.ttRecoveryFlow){
+   setTimeout(()=>ttFinishLogin(session.user),0);
+  }
+ });
 }
+
 const LIVEKIT_TOKEN_URL = "https://nucyrfvhhzqxjkammwmq.supabase.co/functions/v1/Livekit_token";
 async function getLiveKitToken(roomName) {
  if(!initSupabaseClient()) throw new Error("Supabase is unavailable. Check your internet connection.");
@@ -984,5 +1305,6 @@ async function ttDeleteRecording(id){
 }
 
 </script>
+<script>window.addEventListener("load",ttStartAuthentication);</script>
 </body>
 </html>
