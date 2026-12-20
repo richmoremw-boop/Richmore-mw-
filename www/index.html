@@ -45,6 +45,47 @@
     .market-note{background:#18251f;border-left:3px solid #d5ad43;padding:12px;border-radius:8px;font-size:13px;line-height:1.5}
     @media(max-width:360px){.market-grid{grid-template-columns:1fr}.market-card img{height:155px}}
 
+
+    /* VIDEO CENTRE PREMIUM */
+    .vc-wrap{color:#f4f8f5}
+    .vc-hero{position:relative;overflow:hidden;border-radius:20px;padding:22px 18px;margin:8px 0 18px;background:linear-gradient(130deg,#0b5948,#102d27 65%,#17231f)}
+    .vc-hero:after{content:"🎓";position:absolute;right:12px;bottom:0;font-size:76px;opacity:.16}
+    .vc-kicker{font-size:11px;letter-spacing:2px;color:#c6e8d4;font-weight:800}
+    .vc-hero h2{font-size:26px;line-height:1.2;margin:10px 0;color:white;max-width:270px}
+    .vc-hero p{font-size:13px;line-height:1.6;color:#d4e7dc;max-width:290px}
+    .vc-search{width:100%;padding:14px 15px;border:1px solid #405b4e;border-radius:13px;background:#101a15;color:#fff;margin:8px 0 12px;outline:none}
+    .vc-search:focus{border-color:#b6e58b}
+    .vc-section-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:20px 0 10px}
+    .vc-section-head h4{margin:0;font-size:17px}
+    .vc-small{font-size:11px;color:#aebbb6}
+    .vc-chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+    .vc-chip{white-space:nowrap;border:1px solid #405348;background:#202b25;color:#dce9df;padding:9px 13px;border-radius:30px;font-size:12px}
+    .vc-chip.active{background:#d5f49b;color:#14251a;border-color:#d5f49b;font-weight:800}
+    .vc-course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+    .vc-course{overflow:hidden;border:1px solid #34463b;border-radius:15px;background:#202a24;min-width:0}
+    .vc-course img{display:block;width:100%;height:112px;object-fit:cover;background:#314238}
+    .vc-course-body{padding:10px}
+    .vc-course h5{font-size:14px;margin:0 0 5px;color:#fff}
+    .vc-course p{font-size:11px;line-height:1.4;color:#b8c9be;margin:0 0 9px;min-height:30px}
+    .vc-course button,.vc-watch-btn{width:100%;border:0;border-radius:9px;background:#bde98f;color:#15271a;font-weight:800;padding:10px 8px;font-size:12px}
+    .vc-feature{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(120deg,#193d2e,#263b2e);border:1px solid #456348;border-radius:15px;padding:14px;margin:15px 0}
+    .vc-feature h4{margin:0 0 5px;font-size:15px}
+    .vc-feature p{margin:0;color:#c8d8cd;font-size:11px;line-height:1.4}
+    .vc-shuffle{flex-shrink:0;border:0;border-radius:12px;background:#d5f49b;color:#14251a;font-weight:900;padding:12px;font-size:12px}
+    .vc-lessons{display:grid;gap:10px}
+    .vc-lesson{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:#202a24;border:1px solid #34463b;border-radius:13px;padding:12px}
+    .vc-lesson h5{margin:0 0 5px;font-size:13px;color:#fff}
+    .vc-lesson p{margin:0;font-size:11px;color:#b8c9be;line-height:1.4}
+    .vc-source{display:inline-block;margin-top:6px;color:#bde98f;font-size:10px;font-weight:700}
+    .vc-play{border:0;border-radius:10px;background:#0b7159;color:white;padding:10px 12px;font-size:12px;font-weight:800}
+    .vc-player{margin:15px 0;background:#111a15;border:1px solid #405348;border-radius:15px;padding:12px}
+    .vc-player iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000}
+    .vc-player h4{margin:8px 0;font-size:15px}
+    .vc-player a{color:#c8ef9d;font-weight:700}
+    .vc-empty{padding:18px;text-align:center;background:#202a24;border-radius:12px;color:#c5d2c9;font-size:13px}
+    .vc-credit{font-size:10px;color:#899c90;margin-top:14px;line-height:1.5}
+    @media(max-width:360px){.vc-course-grid{gap:8px}.vc-course img{height:95px}.vc-hero h2{font-size:23px}}
+
   </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
@@ -123,6 +164,66 @@ const content = {
  <button class="action" onclick="logoutUser()">Logout</button></div>
  <p id="authMessage" class="muted"></p>`,
 
+ "Video Centre": `
+ <div class="vc-wrap">
+   <div class="vc-hero">
+     <div class="vc-kicker">TIDUTSA TONSE • LEARNING HUB</div>
+     <h2>Your next breakthrough starts here.</h2>
+     <p>Discover powerful lessons, explore new subjects and learn from educators around the world.</p>
+     <div style="font-size:11px;color:#d5f49b;font-weight:800">LEARN • EXPLORE • GROW</div>
+   </div>
+
+   <input class="vc-search" id="vcSearch" type="search" placeholder="🔍 Search lessons, courses or topics..." oninput="vcRenderLessons()" aria-label="Search video lessons">
+
+   <div class="vc-section-head"><h4>Explore subjects</h4><span class="vc-small">Choose your next lesson</span></div>
+   <div class="vc-chips" id="vcChips">
+     <button class="vc-chip active" onclick="vcSetCategory('All',this)">All</button>
+     <button class="vc-chip" onclick="vcSetCategory('Mathematics',this)">Mathematics</button>
+     <button class="vc-chip" onclick="vcSetCategory('Animal Science',this)">Animal Science</button>
+     <button class="vc-chip" onclick="vcSetCategory('Biology',this)">Biology</button>
+     <button class="vc-chip" onclick="vcSetCategory('Chemistry',this)">Chemistry</button>
+     <button class="vc-chip" onclick="vcSetCategory('Agriculture',this)">Agriculture</button>
+   </div>
+
+   <div class="vc-section-head"><h4>Featured courses</h4><span class="vc-small">Explore and learn</span></div>
+   <div class="vc-course-grid">
+     <article class="vc-course">
+       <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Math01.jpg?width=700" alt="University mathematics blackboard" loading="lazy">
+       <div class="vc-course-body"><h5>College Algebra</h5><p>Equations, functions, graphs and problem solving.</p><button onclick="vcSetCategory('Mathematics')">Explore course →</button></div>
+     </article>
+     <article class="vc-course">
+       <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Domestic_pig_skeleton_at_MAV-USP.jpg?width=700" alt="Domestic animal skeleton at veterinary anatomy museum" loading="lazy">
+       <div class="vc-course-body"><h5>Animal Anatomy</h5><p>Bones, muscles and body systems of domestic animals.</p><button onclick="vcSetCategory('Animal Science')">Explore course →</button></div>
+     </article>
+     <article class="vc-course">
+       <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Formulas_on_an_old_blackboard_%28Unsplash%29.jpg?width=700" alt="Mathematical formulas on a blackboard" loading="lazy">
+       <div class="vc-course-body"><h5>Calculus</h5><p>Limits, differentiation and integration.</p><button onclick="vcSetCategory('Mathematics')">Explore course →</button></div>
+     </article>
+     <article class="vc-course">
+       <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cattle_feeding.jpg?width=700" alt="Cattle feeding" loading="lazy">
+       <div class="vc-course-body"><h5>Animal Nutrition</h5><p>Feeds, digestion and livestock nutrition.</p><button onclick="vcSetCategory('Animal Science')">Explore course →</button></div>
+     </article>
+     <article class="vc-course">
+       <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Biology_microscope.jpg?width=700" alt="Microscope for biology learning" loading="lazy">
+       <div class="vc-course-body"><h5>Biology</h5><p>Cells, genetics and living organisms.</p><button onclick="vcSetCategory('Biology')">Explore course →</button></div>
+     </article>
+     <article class="vc-course">
+       <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chemistry_laboratory.jpg?width=700" alt="Chemistry laboratory" loading="lazy">
+       <div class="vc-course-body"><h5>Chemistry</h5><p>Reactions, calculations and laboratory science.</p><button onclick="vcSetCategory('Chemistry')">Explore course →</button></div>
+     </article>
+   </div>
+
+   <div class="vc-feature">
+     <div><h4>🎲 Feeling curious?</h4><p>Let Tidutsa Tonse choose a lesson for you.</p></div>
+     <button class="vc-shuffle" onclick="vcSurprise()">SHUFFLE ↗</button>
+   </div>
+
+   <div class="vc-section-head"><h4 id="vcLessonHeading">Learning videos & resources</h4><span class="vc-small" id="vcLessonCount"></span></div>
+   <div class="vc-lessons" id="vcLessons"></div>
+   <div class="vc-player" id="vcPlayer" hidden></div>
+   <p class="vc-credit">Learning resources are provided by their original publishers. Video availability and in-app playback depend on each provider. Course photographs: Wikimedia Commons; open each image source for author and licence details.</p>
+ </div>
+ `,
  "Courses": "<h3>📖 Courses</h3><p class=\"muted\">Choose a subject to explore its topics.</p><div class=\"item\"><b>Animal Science</b><br><button class=\"action\" onclick='openCourse(\"Animal Science\")'>Open course</button></div><div class=\"item\"><b>Agriculture</b><br><button class=\"action\" onclick='openCourse(\"Agriculture\")'>Open course</button></div><div class=\"item\"><b>Biology</b><br><button class=\"action\" onclick='openCourse(\"Biology\")'>Open course</button></div><div class=\"item\"><b>Chemistry</b><br><button class=\"action\" onclick='openCourse(\"Chemistry\")'>Open course</button></div><div class=\"item\"><b>Mathematics and Statistics</b><br><button class=\"action\" onclick='openCourse(\"Mathematics and Statistics\")'>Open course</button></div><div class=\"item\"><b>Physics</b><br><button class=\"action\" onclick='openCourse(\"Physics\")'>Open course</button></div><div class=\"item\"><b>Economics and Business</b><br><button class=\"action\" onclick='openCourse(\"Economics and Business\")'>Open course</button></div><div class=\"item\"><b>Computer Science and ICT</b><br><button class=\"action\" onclick='openCourse(\"Computer Science and ICT\")'>Open course</button></div><div class=\"item\"><b>English and Communication</b><br><button class=\"action\" onclick='openCourse(\"English and Communication\")'>Open course</button></div><div class=\"item\"><b>Environmental Science</b><br><button class=\"action\" onclick='openCourse(\"Environmental Science\")'>Open course</button></div>",
  "Quizzes": `<h3>📋 Practice Quiz</h3><p class="muted">Try this sample question. Your answer is marked immediately.</p><div class="item"><b>Animal nutrition: Which nutrient is the main source of energy in most animal diets?</b><div id="answers"><button class="answer" onclick="mark(this,false)">Minerals</button><button class="answer" onclick="mark(this,true)">Carbohydrates</button><button class="answer" onclick="mark(this,false)">Vitamins</button><button class="answer" onclick="mark(this,false)">Water</button></div><p id="feedback" class="muted"></p></div>`,
  "AI Tutor": `<h3>🧠 AI Tutor</h3><p class="muted">Ask an academic question. This first version gives you a local demo response. We will connect a secure AI service in a later stage; never put a private API key inside the app.</p><input id="aiQuestion" class="field" placeholder="Type your academic question"><button class="action" onclick="demoAsk()">Ask question</button><div id="aiReply" class="item" hidden></div>`,
@@ -256,7 +357,69 @@ function marketFilter(){
  });
 }
 
-function openPage(name){panelContent.innerHTML=content[name]||'<h3>Not found</h3>';panel.classList.add('show');panel.scrollIntoView({behavior:'smooth'});if(name==='Timetable')renderEvents();}
+
+const vcLessons = [
+ {title:"College Algebra — complete course",course:"Mathematics",topic:"College Algebra",provider:"Khan Academy",url:"https://www.khanacademy.org/math/college-algebra",kind:"link",description:"Exponents, polynomials, equations, functions and logarithms."},
+ {title:"Calculus — limits and derivatives",course:"Mathematics",topic:"Calculus",provider:"Khan Academy",url:"https://www.khanacademy.org/math/calculus",kind:"link",description:"Learn limits, continuity, derivatives and applications."},
+ {title:"Veterinary Anatomy — Osteology and Myology of Domestic Animals",course:"Animal Science",topic:"Animal Anatomy",provider:"VET Profissional • YouTube",url:"https://www.youtube.com/watch?v=dcfLR9kL_Ig",videoId:"dcfLR9kL_Ig",kind:"youtube",description:"An educational practical introduction to bones and muscles in domestic animals."},
+ {title:"Clinical Anatomy of Domestic Animals",course:"Animal Science",topic:"Animal Anatomy",provider:"Guru Angad Dev Veterinary University • YouTube",url:"https://www.youtube.com/watch?v=aElVzcUw8uk",videoId:"aElVzcUw8uk",kind:"youtube",description:"Clinical anatomy teaching from a veterinary university."},
+ {title:"Ruminant Nutrition — a symbiotic relationship",course:"Animal Science",topic:"Animal Nutrition",provider:"Penn State Extension",url:"https://extension.psu.edu/ruminant-nutrition",kind:"link",description:"A video lesson about forage-based diets and rumen function."},
+ {title:"Ruminant Nutrition — forage quality",course:"Animal Science",topic:"Animal Nutrition",provider:"Penn State Extension",url:"https://extension.psu.edu/ruminant-nutrition",kind:"link",description:"Understand forage quality and its importance in livestock feeding."},
+ {title:"Veterinary Anatomy Courseware",course:"Animal Science",topic:"Animal Anatomy",provider:"University of Minnesota",url:"https://vanat.ahc.umn.edu/",kind:"link",description:"Free veterinary anatomy courseware, including ungulate anatomy and tutorial videos."},
+ {title:"Statistics and Probability",course:"Mathematics",topic:"Statistics",provider:"Khan Academy",url:"https://www.khanacademy.org/math/statistics-probability",kind:"link",description:"Probability, data, distributions and statistical reasoning."},
+ {title:"Biology lessons — cells, genetics and organisms",course:"Biology",topic:"Biology",provider:"Khan Academy",url:"https://www.khanacademy.org/science/biology",kind:"link",description:"Explore biology topics and guided video lessons."},
+ {title:"Chemistry lessons and demonstrations",course:"Chemistry",topic:"Chemistry",provider:"YouTube educational search",url:"https://www.youtube.com/results?search_query=university+general+chemistry+lessons",kind:"link",description:"Find university-level chemistry explanations and demonstrations."},
+ {title:"Agriculture and crop production lessons",course:"Agriculture",topic:"Agriculture",provider:"YouTube educational search",url:"https://www.youtube.com/results?search_query=university+crop+production+agriculture+lessons",kind:"link",description:"Discover lessons on crop production and agricultural science."}
+];
+let vcActiveCategory = "All";
+
+function vcSetCategory(category, button){
+  vcActiveCategory = category;
+  document.querySelectorAll("#vcChips .vc-chip").forEach(b=>b.classList.toggle("active",b.textContent.trim()===category));
+  vcRenderLessons();
+  const heading=document.getElementById("vcLessonHeading");
+  if(heading) heading.textContent=category==="All"?"Learning videos & resources":category+" lessons";
+}
+
+function vcRenderLessons(){
+  const list=document.getElementById("vcLessons");
+  if(!list)return;
+  const search=(document.getElementById("vcSearch")?.value||"").toLowerCase().trim();
+  const found=vcLessons.filter(v=>(vcActiveCategory==="All"||v.course===vcActiveCategory)&&
+    (v.title+" "+v.course+" "+v.topic+" "+v.provider+" "+v.description).toLowerCase().includes(search));
+  const count=document.getElementById("vcLessonCount");
+  if(count)count.textContent=found.length+" resources";
+  if(!found.length){
+    list.innerHTML='<div class="vc-empty">No lessons found. Try another search or subject.</div>';
+    return;
+  }
+  list.innerHTML=found.map(v=>{
+    const index=vcLessons.indexOf(v);
+    return '<article class="vc-lesson"><div><h5>'+escapeHtml(v.title)+'</h5><p>'+escapeHtml(v.description)+'</p><span class="vc-source">'+escapeHtml(v.provider)+' · '+escapeHtml(v.course)+'</span></div><button class="vc-play" onclick="vcOpenLesson('+index+')">▶ Watch</button></article>';
+  }).join("");
+}
+
+function vcOpenLesson(index){
+  const v=vcLessons[index];
+  const player=document.getElementById("vcPlayer");
+  if(!v||!player)return;
+  player.hidden=false;
+  if(v.kind==="youtube"&&v.videoId){
+    player.innerHTML='<h4>'+escapeHtml(v.title)+'</h4><p class="vc-small">Source: '+escapeHtml(v.provider)+'</p><iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(v.videoId)+'?rel=0" title="'+escapeHtml(v.title)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe><p class="vc-small">If playback is unavailable, <a href="'+v.url+'" target="_blank" rel="noopener">watch on YouTube</a>.</p>';
+  }else{
+    player.innerHTML='<h4>'+escapeHtml(v.title)+'</h4><p>'+escapeHtml(v.description)+'</p><p class="vc-small">Provided by '+escapeHtml(v.provider)+'. This resource opens on the publisher website.</p><a href="'+v.url+'" target="_blank" rel="noopener">Open learning resource ↗</a>';
+  }
+  player.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function vcSurprise(){
+  const matches=vcLessons.filter(v=>vcActiveCategory==="All"||v.course===vcActiveCategory);
+  if(!matches.length)return;
+  const chosen=matches[Math.floor(Math.random()*matches.length)];
+  vcOpenLesson(vcLessons.indexOf(chosen));
+}
+
+function openPage(name){panelContent.innerHTML=content[name]||'<h3>Not found</h3>';panel.classList.add('show');panel.scrollIntoView({behavior:'smooth'});if(name==='Timetable')renderEvents();if(name==='Video Centre')vcRenderLessons();}
 document.querySelectorAll('.tile').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.page)));
 document.getElementById('back').addEventListener('click',()=>panel.classList.remove('show'));
 function mark(btn,correct){document.querySelectorAll('.answer').forEach(b=>b.disabled=true);document.getElementById('feedback').textContent=correct?'Correct! Well done.':'Not quite. The correct answer is Carbohydrates.';}
