@@ -68,7 +68,27 @@
 </main>
 <footer>Tidutsa Tonse · Learn together. Succeed together.</footer>
 <script>
-const supabaseClient = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_KEY);
+let supabaseClient = null;
+
+function initSupabaseClient() {
+  if (supabaseClient) return supabaseClient;
+  try {
+    if (window.supabase &&
+        typeof window.supabase.createClient === "function" &&
+        window.SUPABASE_URL &&
+        window.SUPABASE_KEY) {
+      supabaseClient = window.supabase.createClient(
+        window.SUPABASE_URL,
+        window.SUPABASE_KEY
+      );
+    }
+  } catch (error) {
+    console.error("Supabase initialisation failed:", error);
+  }
+  return supabaseClient;
+}
+
+initSupabaseClient();
 const content = {
  "Account": `<h3>🔐 Tidutsa Tonse Account</h3>
  <div class="item"><h4>Create an account</h4>
@@ -110,7 +130,8 @@ const content = {
 <div class="item"><h4>Finance Officer</h4><p>Name to be provided</p><p>Phone: +265 000 000 005</p><p>Email: finance@example.invalid</p></div>
 <div class="item"><h4>University Registrar</h4><p>Name to be provided</p><p>Phone: +265 000 000 006</p><p>Email: registrar@example.invalid</p></div>
 <p class="muted"><b>Note:</b> Sample contacts only. Replace with verified official details.</p>`,
-\n "Tutors": `<h3>👥 Tutors</h3><p class="muted">Find peer tutors and academic support.</p><div class="item"><b>Become a tutor</b><p class="muted">Tutor profiles, subjects, contact details and session schedules will be managed here.</p><button class="action" onclick="alert('Tutor applications will be enabled when student accounts are added.')">Tutor application</button></div>`,
+
+ "Tutors": `<h3>👥 Tutors</h3><p class="muted">Find peer tutors and academic support.</p><div class="item"><b>Become a tutor</b><p class="muted">Tutor profiles, subjects, contact details and session schedules will be managed here.</p><button class="action" onclick="alert('Tutor applications will be enabled when student accounts are added.')">Tutor application</button></div>`,
  "Past Papers": `<h3>📄 Past Papers</h3><p class="muted">Past examination papers and marking guides will appear here.</p><div class="item">No papers uploaded yet. Tutors or administrators will be able to upload PDF papers in a later stage.</div>`,
  "Timetable": `<h3>🗓️ My Timetable</h3><p class="muted">Add a personal study or lecture reminder. This demo saves entries on this phone.</p><input id="eventName" class="field" placeholder="Lecture or study activity"><input id="eventDate" class="field" type="datetime-local"><button class="action" onclick="addEvent()">Save to my timetable</button><div id="events"></div>`,
  "Awards": `<h3>🏆 Awards</h3><p class="muted">Celebrate academic excellence, active tutors and student leadership.</p><div class="item"><b>Student Excellence</b><p class="muted">Recognising outstanding academic performance and improvement.</p></div><div class="item"><b>Outstanding Peer Tutor</b><p class="muted">Recognising commitment to helping fellow students succeed.</p></div>`,
@@ -163,6 +184,12 @@ function renderEvents(){const el=document.getElementById('events');if(!el)return
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('.tile').forEach(b=>b.style.display=b.dataset.page.toLowerCase().includes(q)||!q?'flex':'none');});
 async function registerUser(){
+ if(!initSupabaseClient()){
+  const msg=document.getElementById("authMessage");
+  if(msg) msg.textContent="Account services are temporarily unavailable. Please check your internet connection and try again.";
+  return;
+ }
+
  const name=document.getElementById("regName").value.trim();
  const email=document.getElementById("regEmail").value.trim();
  const password=document.getElementById("regPassword").value;
@@ -241,6 +268,12 @@ function renderAccountDashboard(user,profile){
 }
 
 async function loginUser(){
+ if(!initSupabaseClient()){
+  const msg=document.getElementById("authMessage");
+  if(msg) msg.textContent="Account services are temporarily unavailable. Please check your internet connection and try again.";
+  return;
+ }
+
  const email=document.getElementById("loginEmail").value.trim();
  const password=document.getElementById("loginPassword").value;
  const msg=document.getElementById("authMessage");
@@ -276,6 +309,11 @@ async function loginUser(){
 }
 
 async function logoutUser(){
+ if(!initSupabaseClient()){
+  alert("Account services are temporarily unavailable. Please try again.");
+  return;
+ }
+
  const {error}=await supabaseClient.auth.signOut();
  if(error){alert(error.message);return;}
  openPage("Account");
@@ -284,6 +322,8 @@ async function logoutUser(){
 }
 const LIVEKIT_TOKEN_URL = "https://nucyrfvhhzqxjkammwmq.supabase.co/functions/v1/Livekit_token";
 async function getLiveKitToken(roomName) {
+ if(!initSupabaseClient()) throw new Error("Supabase is unavailable. Check your internet connection.");
+
  const {data:{session},error}=await supabaseClient.auth.getSession();
  if(error||!session) throw new Error("Please log in first.");
  const response=await fetch(LIVEKIT_TOKEN_URL,{
