@@ -46,45 +46,281 @@
     @media(max-width:360px){.market-grid{grid-template-columns:1fr}.market-card img{height:155px}}
 
 
-    /* VIDEO CENTRE PREMIUM */
-    .vc-wrap{color:#f4f8f5}
-    .vc-hero{position:relative;overflow:hidden;border-radius:20px;padding:22px 18px;margin:8px 0 18px;background:linear-gradient(130deg,#0b5948,#102d27 65%,#17231f)}
-    .vc-hero:after{content:"🎓";position:absolute;right:12px;bottom:0;font-size:76px;opacity:.16}
-    .vc-kicker{font-size:11px;letter-spacing:2px;color:#c6e8d4;font-weight:800}
-    .vc-hero h2{font-size:26px;line-height:1.2;margin:10px 0;color:white;max-width:270px}
-    .vc-hero p{font-size:13px;line-height:1.6;color:#d4e7dc;max-width:290px}
-    .vc-search{width:100%;padding:14px 15px;border:1px solid #405b4e;border-radius:13px;background:#101a15;color:#fff;margin:8px 0 12px;outline:none}
-    .vc-search:focus{border-color:#b6e58b}
-    .vc-section-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:20px 0 10px}
-    .vc-section-head h4{margin:0;font-size:17px}
-    .vc-small{font-size:11px;color:#aebbb6}
-    .vc-chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
-    .vc-chip{white-space:nowrap;border:1px solid #405348;background:#202b25;color:#dce9df;padding:9px 13px;border-radius:30px;font-size:12px}
-    .vc-chip.active{background:#d5f49b;color:#14251a;border-color:#d5f49b;font-weight:800}
-    .vc-course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-    .vc-course{overflow:hidden;border:1px solid #34463b;border-radius:15px;background:#202a24;min-width:0}
-    .vc-course img{display:block;width:100%;height:112px;object-fit:cover;background:#314238}
-    .vc-course-body{padding:10px}
-    .vc-course h5{font-size:14px;margin:0 0 5px;color:#fff}
-    .vc-course p{font-size:11px;line-height:1.4;color:#b8c9be;margin:0 0 9px;min-height:30px}
-    .vc-course button,.vc-watch-btn{width:100%;border:0;border-radius:9px;background:#bde98f;color:#15271a;font-weight:800;padding:10px 8px;font-size:12px}
-    .vc-feature{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(120deg,#193d2e,#263b2e);border:1px solid #456348;border-radius:15px;padding:14px;margin:15px 0}
-    .vc-feature h4{margin:0 0 5px;font-size:15px}
-    .vc-feature p{margin:0;color:#c8d8cd;font-size:11px;line-height:1.4}
-    .vc-shuffle{flex-shrink:0;border:0;border-radius:12px;background:#d5f49b;color:#14251a;font-weight:900;padding:12px;font-size:12px}
-    .vc-lessons{display:grid;gap:10px}
-    .vc-lesson{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:#202a24;border:1px solid #34463b;border-radius:13px;padding:12px}
-    .vc-lesson h5{margin:0 0 5px;font-size:13px;color:#fff}
-    .vc-lesson p{margin:0;font-size:11px;color:#b8c9be;line-height:1.4}
-    .vc-source{display:inline-block;margin-top:6px;color:#bde98f;font-size:10px;font-weight:700}
-    .vc-play{border:0;border-radius:10px;background:#0b7159;color:white;padding:10px 12px;font-size:12px;font-weight:800}
-    .vc-player{margin:15px 0;background:#111a15;border:1px solid #405348;border-radius:15px;padding:12px}
-    .vc-player iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000}
-    .vc-player h4{margin:8px 0;font-size:15px}
-    .vc-player a{color:#c8ef9d;font-weight:700}
-    .vc-empty{padding:18px;text-align:center;background:#202a24;border-radius:12px;color:#c5d2c9;font-size:13px}
-    .vc-credit{font-size:10px;color:#899c90;margin-top:14px;line-height:1.5}
-    @media(max-width:360px){.vc-course-grid{gap:8px}.vc-course img{height:95px}.vc-hero h2{font-size:23px}}
+    /* VIDEO CENTRE PREMIUM — NAVY, BLUE, PURPLE */
+.vc-wrap{
+  color:#17233f;
+  display:grid;
+  gap:13px;
+}
+.vc-hero{
+  position:relative;
+  overflow:hidden;
+  border-radius:22px;
+  padding:25px 19px;
+  margin:8px 0 5px;
+  background:linear-gradient(135deg,#101b3d 0%,#263b79 58%,#6842a5 100%);
+  color:#fff;
+  box-shadow:0 12px 28px rgba(22,35,82,.22);
+}
+.vc-hero:after{
+  content:"🎓";
+  position:absolute;
+  right:12px;
+  bottom:2px;
+  font-size:82px;
+  opacity:.17;
+}
+.vc-kicker{
+  font-size:10px;
+  letter-spacing:2px;
+  color:#c9d9ff;
+  font-weight:900;
+}
+.vc-hero h2{
+  font-size:27px;
+  line-height:1.2;
+  margin:12px 0;
+  color:#fff;
+  max-width:280px;
+}
+.vc-hero p{
+  font-size:13px;
+  line-height:1.65;
+  color:#e0e8ff;
+  max-width:300px;
+}
+.vc-search{
+  box-sizing:border-box;
+  width:100%;
+  padding:14px 15px;
+  border:1px solid #dce3f2;
+  border-radius:14px;
+  background:#fff;
+  color:#17233f;
+  margin:5px 0;
+  outline:none;
+  box-shadow:0 4px 14px rgba(20,35,75,.06);
+}
+.vc-search:focus{
+  border-color:#4779ef;
+  box-shadow:0 0 0 3px rgba(71,121,239,.13);
+}
+.vc-section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin:13px 0 2px;
+}
+.vc-section-head h4{
+  margin:0;
+  font-size:16px;
+  color:#17233f;
+  font-weight:900;
+}
+.vc-small{
+  font-size:11px;
+  color:#697794;
+}
+.vc-chips{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:5px 0 9px;
+  scrollbar-width:none;
+}
+.vc-chip{
+  white-space:nowrap;
+  border:1px solid #dce4f5;
+  background:#fff;
+  color:#354568;
+  padding:10px 14px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:700;
+}
+.vc-chip.active{
+  background:linear-gradient(110deg,#2865df,#7145c5);
+  color:#fff;
+  border-color:transparent;
+  box-shadow:0 4px 12px rgba(64,91,190,.2);
+}
+.vc-course-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:11px;
+}
+.vc-course{
+  overflow:hidden;
+  border:1px solid #e3e8f2;
+  border-radius:16px;
+  background:#fff;
+  min-width:0;
+  box-shadow:0 5px 16px rgba(20,35,75,.07);
+  color:#17233f;
+}
+.vc-course img{
+  display:block;
+  width:100%;
+  height:112px;
+  object-fit:cover;
+  background:#e8edfa;
+}
+.vc-course-body{
+  padding:11px;
+  color:#17233f;
+}
+.vc-course h5{
+  font-size:14px;
+  margin:0 0 5px;
+  color:#17233f;
+}
+.vc-course p{
+  font-size:11px;
+  line-height:1.5;
+  color:#697794;
+  margin:0 0 10px;
+  min-height:30px;
+}
+.vc-course button,.vc-watch-btn{
+  width:100%;
+  border:0;
+  border-radius:10px;
+  background:linear-gradient(110deg,#2865df,#6548c8);
+  color:#fff;
+  font-weight:800;
+  padding:11px 8px;
+  font-size:12px;
+}
+.vc-feature{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  background:linear-gradient(120deg,#edf2ff,#f3edff);
+  border:1px solid #dce3fb;
+  border-radius:16px;
+  padding:15px;
+  margin:5px 0;
+  color:#17233f;
+}
+.vc-feature h4{
+  margin:0 0 5px;
+  font-size:15px;
+  color:#243663;
+}
+.vc-feature p{
+  margin:0;
+  color:#687695;
+  font-size:11px;
+  line-height:1.5;
+}
+.vc-shuffle{
+  flex-shrink:0;
+  border:0;
+  border-radius:12px;
+  background:linear-gradient(110deg,#2865df,#7145c5);
+  color:#fff;
+  font-weight:900;
+  padding:12px;
+  font-size:12px;
+}
+.vc-lessons{
+  display:grid;
+  gap:10px;
+}
+.vc-lesson{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:10px;
+  align-items:center;
+  background:#fff;
+  border:1px solid #e2e8f3;
+  border-radius:15px;
+  padding:13px;
+  box-shadow:0 4px 13px rgba(20,35,75,.055);
+  color:#17233f;
+}
+.vc-lesson h5{
+  margin:0 0 6px;
+  font-size:13px;
+  line-height:1.4;
+  color:#1b2b50;
+}
+.vc-lesson p{
+  margin:0;
+  font-size:11px;
+  color:#687794;
+  line-height:1.5;
+}
+.vc-source{
+  display:inline-block;
+  margin-top:7px;
+  color:#536cc0;
+  font-size:10px;
+  font-weight:800;
+}
+.vc-play{
+  border:0;
+  border-radius:11px;
+  background:linear-gradient(110deg,#2865df,#6548c8);
+  color:#fff;
+  padding:11px 12px;
+  font-size:12px;
+  font-weight:800;
+}
+.vc-player{
+  margin:10px 0;
+  background:#fff;
+  border:1px solid #dfe5f1;
+  border-radius:17px;
+  padding:14px;
+  color:#17233f;
+  box-shadow:0 6px 20px rgba(20,35,75,.08);
+}
+.vc-player iframe{
+  width:100%;
+  aspect-ratio:16/9;
+  border:0;
+  border-radius:12px;
+  background:#10172c;
+}
+.vc-player h4{
+  margin:8px 0;
+  font-size:15px;
+  color:#1b2b50;
+}
+.vc-player p{
+  color:#687794;
+  font-size:12px;
+  line-height:1.5;
+}
+.vc-player a{
+  color:#315fd0;
+  font-weight:800;
+}
+.vc-empty{
+  padding:20px;
+  text-align:center;
+  background:#fff;
+  border:1px solid #e2e8f3;
+  border-radius:14px;
+  color:#687794;
+  font-size:13px;
+}
+.vc-credit{
+  font-size:10px;
+  color:#8994aa;
+  margin-top:8px;
+  line-height:1.6;
+}
+@media(max-width:360px){
+  .vc-course-grid{gap:8px}
+  .vc-course img{height:95px}
+  .vc-hero h2{font-size:23px}
+  .vc-lesson{padding:10px;gap:7px}
+  .vc-play{padding:10px 8px}
+}
 
 
 /* TIDUTSA TONSE RECORDING CENTRE */
